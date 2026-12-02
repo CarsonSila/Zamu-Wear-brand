@@ -1,9 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Heart } from 'lucide-react';
+import { Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { useZamuStore } from '@/lib/store';
 import { formatPrice, cn } from '@/lib/utils';
@@ -14,10 +14,13 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { toggleWishlist, isInWishlist, currency } = useZamuStore();
+  const [imageIndex, setImageIndex] = useState(0);
+  const [activeColor, setActiveColor] = useState(0);
 
   const isWishlisted = isInWishlist(product.id);
   const isOutOfStock = !product.in_stock || product.stock_count <= 0;
   const isLowStock = product.in_stock && product.stock_count > 0 && product.stock_count <= 5;
+  const totalImages = product.images.length;
 
   const handleWishlist = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -25,15 +28,27 @@ export function ProductCard({ product }: ProductCardProps) {
     toggleWishlist(product.id);
   };
 
+  const handlePrevImage = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setImageIndex((prev) => (prev - 1 + totalImages) % totalImages);
+  };
+
+  const handleNextImage = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setImageIndex((prev) => (prev + 1) % totalImages);
+  };
+
   return (
     <Link
       href={`/shop/${product.slug}`}
       className="group bg-zamu-green-900/30 rounded-2xl overflow-hidden border border-zamu-gold-800/25 hover:border-zamu-gold-500/50 transition-all duration-300 flex flex-col"
     >
-      {/* IMAGE CONTAINER */}
+      {/* IMAGE CONTAINER WITH INTERACTIVE GALLERY CONTROLS */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-black/50">
         <Image
-          src={product.images[0]}
+          src={product.images[imageIndex] || product.images[0]}
           alt={product.name}
           fill
           className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
@@ -70,6 +85,44 @@ export function ProductCard({ product }: ProductCardProps) {
         >
           <Heart className={cn('w-3.5 h-3.5', isWishlisted && 'fill-current')} />
         </button>
+
+        {/* Interactive Photo Switcher Arrows & Dots */}
+        {totalImages > 1 && (
+          <>
+            <button
+              onClick={handlePrevImage}
+              aria-label="Previous photo"
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/55 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/80 z-10"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={handleNextImage}
+              aria-label="Next photo"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/55 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/80 z-10"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+
+            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10 bg-black/40 px-2 py-1 rounded-full backdrop-blur-sm">
+              {product.images.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setImageIndex(idx);
+                  }}
+                  aria-label={`View photo ${idx + 1}`}
+                  className={cn(
+                    'h-1.5 rounded-full transition-all',
+                    imageIndex === idx ? 'w-4 bg-zamu-gold-400' : 'w-1.5 bg-white/50 hover:bg-white/80'
+                  )}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       {/* CLEAN CARD BODY */}
@@ -91,13 +144,24 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="flex items-center justify-between pt-2 border-t border-zamu-gold-900/30">
-          {/* Subtle Color Swatches */}
+          {/* Interactive Color Swatches */}
           <div className="flex items-center gap-1.5">
-            {product.colors.slice(0, 4).map((c) => (
-              <span
+            {product.colors.slice(0, 4).map((c, idx) => (
+              <button
                 key={c.name}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setActiveColor(idx);
+                  if (totalImages > 1) {
+                    setImageIndex(idx % totalImages);
+                  }
+                }}
                 title={c.name}
-                className="w-3 h-3 rounded-full border border-white/30"
+                className={cn(
+                  'w-3 h-3 rounded-full border transition-transform',
+                  activeColor === idx ? 'border-zamu-gold-400 scale-125' : 'border-white/30'
+                )}
                 style={{ backgroundColor: c.hex }}
               />
             ))}
