@@ -83,7 +83,7 @@ export const dataService = {
         in_stock: product.in_stock !== undefined ? product.in_stock : true,
         stock_count: product.stock_count !== undefined ? Number(product.stock_count) : 10,
         sizes: product.sizes || ['XS', 'S', 'M', 'L', 'XL'],
-        colors: product.colors || [{ name: 'Deep Maroon', hex: '#2D0A0A' }, { name: 'Gold', hex: '#D4AF37' }],
+        colors: product.colors || [{ name: 'Forest Emerald', hex: '#0C2919' }, { name: 'Antique Gold', hex: '#C89D3C' }],
         images: product.images && product.images.length > 0 ? product.images : ['https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1000&auto=format&fit=crop'],
         is_featured: Boolean(product.is_featured),
         is_bestseller: Boolean(product.is_bestseller),

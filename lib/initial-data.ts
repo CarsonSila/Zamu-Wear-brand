@@ -3,10 +3,10 @@ import { Product, Review, Order, CustomTailoringRequest } from './types';
 export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-1',
-    name: 'The Maroon Sovereign Velvet Tuxedo',
+    name: 'The Emerald Sovereign Velvet Tuxedo',
     slug: 'emerald-sovereign-velvet-tuxedo',
     tagline: 'Hand-tailored Italian velvet with gold satin peak lapels',
-    description: 'Command the room with this signature Zamu Wear masterpiece. Tailored from heavyweight deep maroon Italian cotton-velvet, featuring shimmering champagne gold peak lapels and hand-carved gold-accented buttons. Perfect for gala nights, black-tie events, and groom wear.',
+    description: 'Command the room with this signature Zamu Wear masterpiece. Tailored from heavyweight forest emerald Italian cotton-velvet, featuring shimmering champagne gold peak lapels and hand-carved gold-accented buttons. Perfect for gala nights, black-tie events, and groom wear.',
     category: 'suits',
     gender: 'men',
     price: 38500,
@@ -15,7 +15,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     stock_count: 5,
     sizes: ['38R', '40R', '42R', '44R', '46R', 'Custom'],
     colors: [
-      { name: 'Royal Maroon & Gold', hex: '#2D0A0A' },
+      { name: 'Forest Emerald & Gold', hex: '#0C2919' },
       { name: 'Midnight Onyx & Gold', hex: '#121212' },
     ],
     images: [
@@ -34,8 +34,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-2',
     name: 'Zamu Golden Hour Corseted Mermaid Gown',
     slug: 'zamu-golden-hour-corseted-gown',
-    tagline: 'Sculpted corsetry with sweeping burgundy silk drape & gold embroidery',
-    description: 'An ode to timeless African royalty and modern haute couture. This breathtaking gown features an internal structured boned corset, hand-embroidered metallic gold thread motifs, and an asymmetric deep maroon satin train that glides effortlessly.',
+    tagline: 'Sculpted corsetry with sweeping emerald silk drape & gold embroidery',
+    description: 'An ode to timeless African royalty and modern haute couture. This breathtaking gown features an internal structured boned corset, hand-embroidered metallic gold thread motifs, and an asymmetric forest emerald satin train that glides effortlessly.',
     category: 'gowns',
     gender: 'women',
     price: 42000,
@@ -44,9 +44,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     stock_count: 4,
     sizes: ['UK 8', 'UK 10', 'UK 12', 'UK 14', 'UK 16', 'Custom'],
     colors: [
-      { name: 'Burgundy & Champagne Gold', hex: '#2D0A0A' },
-      { name: 'Pure Gold Brocade', hex: '#D4AF37' },
-      { name: 'Ivory Royale', hex: '#FDFBF7' },
+      { name: 'Emerald & Champagne Gold', hex: '#0C2919' },
+      { name: 'Pure Gold Brocade', hex: '#C89D3C' },
+      { name: 'Ivory Royale', hex: '#FAF4E8' },
     ],
     images: [
       'https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1000&auto=format&fit=crop',
@@ -74,7 +74,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     stock_count: 8,
     sizes: ['UK 6', 'UK 8', 'UK 10', 'UK 12', 'UK 14', 'UK 16'],
     colors: [
-      { name: 'Deep Maroon', hex: '#2D0A0A' },
+      { name: 'Forest Emerald', hex: '#0C2919' },
       { name: 'Classic Gold Camel', hex: '#C5A059' },
       { name: 'Onyx Noir', hex: '#121212' },
     ],
@@ -103,8 +103,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     stock_count: 3,
     sizes: ['M', 'L', 'XL', '2XL', 'Custom'],
     colors: [
-      { name: 'Imperial Maroon & Gold', hex: '#2D0A0A' },
-      { name: 'Ivory Cream & Gold', hex: '#FAF8F5' },
+      { name: 'Imperial Emerald & Gold', hex: '#0C2919' },
+      { name: 'Ivory Cream & Gold', hex: '#FAF4E8' },
     ],
     images: [
       'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1000&auto=format&fit=crop',
@@ -131,9 +131,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     stock_count: 12,
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
-      { name: 'Deep Maroon', hex: '#2D0A0A' },
-      { name: 'Champagne Gold', hex: '#D4AF37' },
-      { name: 'Rich Wine Red', hex: '#4A0E17' },
+      { name: 'Forest Emerald', hex: '#0C2919' },
+      { name: 'Champagne Gold', hex: '#C89D3C' },
+      { name: 'Cream Ivory', hex: '#FAF4E8' },
     ],
     images: [
       'https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1000&auto=format&fit=crop',
@@ -179,7 +179,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Aurum Two-Piece Silk Jacquard Co-ord Set',
     slug: 'aurum-two-piece-silk-jacquard-set',
     tagline: 'Versatile kimono wrap jacket with high-waisted palazzo pants',
-    description: 'A blend of oriental luxury and modern resort chic. The woven gold jacquard catches the light from every angle, finished with maroon piping.',
+    description: 'A blend of oriental luxury and modern resort chic. The woven gold jacquard catches the light from every angle, finished with emerald piping.',
     category: 'sets',
     gender: 'women',
     price: 27000,
@@ -188,8 +188,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     stock_count: 6,
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [
-      { name: 'Gold Jacquard & Maroon', hex: '#D4AF37' },
-      { name: 'Maroon Jacquard', hex: '#2D0A0A' },
+      { name: 'Gold Jacquard & Emerald', hex: '#C89D3C' },
+      { name: 'Emerald Jacquard', hex: '#0C2919' },
     ],
     images: [
       'https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1000&auto=format&fit=crop',
@@ -207,7 +207,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     name: 'Zamu Handcrafted 24K Gold Lapel Pin & Cufflink Set',
     slug: 'zamu-gold-lapel-pin-cufflink-set',
     tagline: 'Solid brass with gold plating featuring the Zamu Wear insignia',
-    description: 'The ultimate finishing touch for your tuxedo or corporate blazer. Packaged in a velvet keepsake box with the signature maroon ribbon.',
+    description: 'The ultimate finishing touch for your tuxedo or corporate blazer. Packaged in a velvet keepsake box with the signature emerald ribbon.',
     category: 'accessories',
     gender: 'unisex',
     price: 6500,
@@ -216,8 +216,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     stock_count: 25,
     sizes: ['One Size'],
     colors: [
-      { name: 'Polished Gold', hex: '#D4AF37' },
-      { name: 'Maroon & Gold Inlay', hex: '#2D0A0A' },
+      { name: 'Polished Gold', hex: '#C89D3C' },
+      { name: 'Emerald & Gold Inlay', hex: '#0C2919' },
     ],
     images: [
       'https://images.unsplash.com/photo-1590736969955-71cc94801759?q=80&w=1000&auto=format&fit=crop',
@@ -235,7 +235,7 @@ export const INITIAL_REVIEWS: Review[] = [
   {
     id: 'rev-1',
     product_id: 'prod-1',
-    product_name: 'The Maroon Sovereign Velvet Tuxedo',
+    product_name: 'The Emerald Sovereign Velvet Tuxedo',
     customer_name: 'Brian Mwangi',
     customer_city: 'Karen, Nairobi',
     rating: 5,
@@ -252,7 +252,7 @@ export const INITIAL_REVIEWS: Review[] = [
     customer_name: 'Dr. Brenda Achieng',
     customer_city: 'Kilimani, Nairobi',
     rating: 5,
-    comment: 'The corsetry on this gown is magical. It snatched my waist comfortably and the deep burgundy color with the gold details looked unbelievable under the ballroom lights. Delivery via rider was prompt and beautifully packaged with a personalized note.',
+    comment: 'The corsetry on this gown is magical. It snatched my waist comfortably and the forest emerald color with the gold details looked unbelievable under the ballroom lights. Delivery via rider was prompt and beautifully packaged with a personalized note.',
     verified_purchase: true,
     owner_reply: 'You looked breathtaking Dr. Brenda! We designed the internal corsetry specifically for comfortable posture and sculpting. Thank you for choosing Zamu Wear!',
     owner_replied_at: '2026-08-25T16:00:00Z',
@@ -306,7 +306,7 @@ export const INITIAL_ORDERS: Order[] = [
         price: 38500,
         image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1000&auto=format&fit=crop',
         size: '42R',
-        color: { name: 'Royal Emerald & Gold', hex: '#2D0A0A' },
+        color: { name: 'Royal Emerald & Gold', hex: '#0C2919' },
         quantity: 1,
         maxStock: 5,
       }
@@ -339,7 +339,7 @@ export const INITIAL_ORDERS: Order[] = [
         price: 42000,
         image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1000&auto=format&fit=crop',
         size: 'UK 10',
-        color: { name: 'Emerald & Champagne Gold', hex: '#2D0A0A' },
+        color: { name: 'Emerald & Champagne Gold', hex: '#0C2919' },
         quantity: 1,
         maxStock: 4,
       }
