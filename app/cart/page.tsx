@@ -59,7 +59,7 @@ export default function CartPage() {
         </div>
         <div className="space-y-2">
           <h2 className="font-serif text-3xl font-bold text-white">Your Shopping Bag is Empty</h2>
-          <p className="text-xs text-emerald-300/80 max-w-sm mx-auto">
+          <p className="text-xs text-rose-200/80 max-w-sm mx-auto">
             Discover our luxury ready-to-wear collections for women and men, or request a custom-tailored bespoke design.
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function CartPage() {
           </Link>
           <Link
             href="/custom-tailoring"
-            className="w-full sm:w-auto px-6 py-3.5 bg-zamu-green-900 border border-zamu-gold-800/40 text-xs font-semibold rounded-xl text-emerald-200 hover:text-white flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-3.5 bg-zamu-green-900 border border-zamu-gold-800/40 text-xs font-semibold rounded-xl text-rose-200 hover:text-white flex items-center justify-center gap-2"
           >
             <Scissors className="w-4 h-4 text-zamu-gold-400" />
             <span>Request Bespoke Tailoring</span>
@@ -88,7 +88,7 @@ export default function CartPage() {
       {/* HEADER */}
       <div className="flex items-center justify-between pb-6 border-b border-zamu-gold-800/40">
         <div>
-          <Link href="/shop" className="text-xs text-emerald-400 hover:text-zamu-gold-300 flex items-center gap-1 mb-1">
+          <Link href="/shop" className="text-xs text-rose-300 hover:text-zamu-gold-300 flex items-center gap-1 mb-1">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Continue Shopping</span>
           </Link>
@@ -122,7 +122,7 @@ export default function CartPage() {
                 </div>
                 <div>
                   <h3 className="font-serif font-bold text-white text-sm sm:text-base">{item.name}</h3>
-                  <div className="flex items-center gap-2 mt-1 text-xs text-emerald-300">
+                  <div className="flex items-center gap-2 mt-1 text-xs text-rose-200">
                     <span className="bg-zamu-green-900 px-2 py-0.5 rounded border border-zamu-gold-800/40">
                       Size: <strong className="text-zamu-gold-300">{item.size}</strong>
                     </span>
@@ -143,7 +143,7 @@ export default function CartPage() {
                   <button
                     onClick={() => updateQuantity(item.id, -1)}
                     disabled={item.quantity <= 1}
-                    className="p-2 text-emerald-300 hover:text-white disabled:opacity-30"
+                    className="p-2 text-rose-200 hover:text-white disabled:opacity-30"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -153,7 +153,7 @@ export default function CartPage() {
                   <button
                     onClick={() => updateQuantity(item.id, 1)}
                     disabled={item.quantity >= item.maxStock}
-                    className="p-2 text-emerald-300 hover:text-white disabled:opacity-30"
+                    className="p-2 text-rose-200 hover:text-white disabled:opacity-30"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -185,7 +185,7 @@ export default function CartPage() {
 
             {/* Promo Voucher Form */}
             <form onSubmit={handleApplyPromo} className="space-y-2">
-              <label className="block text-xs text-emerald-200">VIP Voucher Code</label>
+              <label className="block text-xs text-rose-200">VIP Voucher Code</label>
               <div className="flex gap-2">
                 <input
                   type="text"
@@ -202,7 +202,7 @@ export default function CartPage() {
                 </button>
               </div>
               {promoApplied && (
-                <p className="text-[11px] text-emerald-400 font-medium">
+                <p className="text-[11px] text-rose-300 font-medium">
                   ✓ 10% Royal VIP discount applied!
                 </p>
               )}
@@ -214,13 +214,13 @@ export default function CartPage() {
             </form>
 
             {/* Totals */}
-            <div className="space-y-2 text-xs text-emerald-200 pt-3 border-t border-zamu-gold-900/50">
+            <div className="space-y-2 text-xs text-rose-200 pt-3 border-t border-zamu-gold-900/50">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span className="font-semibold text-white">{formatPrice(subtotal, currency)}</span>
               </div>
               {promoApplied && (
-                <div className="flex justify-between text-emerald-400">
+                <div className="flex justify-between text-rose-300">
                   <span>VIP Discount (10%)</span>
                   <span>-{formatPrice(discount, currency)}</span>
                 </div>
@@ -229,7 +229,7 @@ export default function CartPage() {
                 <span>Estimated Delivery ({deliveryType})</span>
                 <span>
                   {deliveryFee === 0 ? (
-                    <span className="text-emerald-300 font-bold uppercase">Free</span>
+                    <span className="text-rose-200 font-bold uppercase">Free</span>
                   ) : (
                     formatPrice(deliveryFee, currency)
                   )}
@@ -250,7 +250,7 @@ export default function CartPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
 
-            <div className="flex items-center justify-center gap-2 text-[11px] text-emerald-400/80 pt-1">
+            <div className="flex items-center justify-center gap-2 text-[11px] text-rose-300/80 pt-1">
               <ShieldCheck className="w-3.5 h-3.5 text-zamu-gold-400" />
               <span>M-PESA STK Push & Card Protection Verified</span>
             </div>

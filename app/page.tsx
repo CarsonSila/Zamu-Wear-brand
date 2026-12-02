@@ -59,7 +59,7 @@ export default function HomePage() {
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden border-b border-zamu-gold-600/30">
         
-        {/* Background Image & Emerald Gradient Overlay */}
+        {/* Background Image & Maroon Gradient Overlay */}
         <div className="absolute inset-0 z-0">
           <Image
             src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1920&auto=format&fit=crop"
@@ -68,7 +68,7 @@ export default function HomePage() {
             priority
             className="object-cover object-center opacity-30 scale-105 transition-transform duration-10000"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#03140E] via-[#06231B]/80 to-[#03140E]/90" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A0505] via-[#2D0A0A]/80 to-[#1A0505]/90" />
           <div className="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
         </div>
 
@@ -88,7 +88,7 @@ export default function HomePage() {
             Tailored for Distinction.
           </h1>
 
-          <p className="mt-6 text-sm sm:text-lg text-emerald-200/90 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="mt-6 text-sm sm:text-lg text-rose-200/90 max-w-2xl mx-auto font-light leading-relaxed">
             Welcome to <strong className="text-zamu-gold-300 font-serif">Zamu Wear</strong>. Where world-class bespoke tailoring meets regal African haute couture for women and men. Hand-tailored in Nairobi with expedited delivery countrywide.
           </p>
 
@@ -119,7 +119,7 @@ export default function HomePage() {
               </div>
               <div className="text-xs">
                 <p className="font-bold text-white">100% Bespoke</p>
-                <p className="text-emerald-300/70">Master Atelier Cut</p>
+                <p className="text-rose-200/70">Master Atelier Cut</p>
               </div>
             </div>
 
@@ -129,7 +129,7 @@ export default function HomePage() {
               </div>
               <div className="text-xs">
                 <p className="font-bold text-white">Sacco & Courier</p>
-                <p className="text-emerald-300/70">Nationwide Shipping</p>
+                <p className="text-rose-200/70">Nationwide Shipping</p>
               </div>
             </div>
 
@@ -139,7 +139,7 @@ export default function HomePage() {
               </div>
               <div className="text-xs">
                 <p className="font-bold text-white">M-PESA STK Push</p>
-                <p className="text-emerald-300/70">Instant Phone Prompt</p>
+                <p className="text-rose-200/70">Instant Phone Prompt</p>
               </div>
             </div>
 
@@ -149,7 +149,7 @@ export default function HomePage() {
               </div>
               <div className="text-xs">
                 <p className="font-bold text-white">4.9/5 Rating</p>
-                <p className="text-emerald-300/70">Verified Client Reviews</p>
+                <p className="text-rose-200/70">Verified Client Reviews</p>
               </div>
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function HomePage() {
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
             Designed for Modern Elegance
           </h2>
-          <p className="text-xs sm:text-sm text-emerald-300/70 mt-2">
+          <p className="text-xs sm:text-sm text-rose-200/70 mt-2">
             Explore ready-to-wear silhouettes or request tailor-made couture personalized to your measurements.
           </p>
         </div>
@@ -192,7 +192,7 @@ export default function HomePage() {
               <h3 className="font-serif text-2xl font-bold text-white mt-2 group-hover:text-zamu-gold-300 transition-colors">
                 Women&apos;s Collection
               </h3>
-              <p className="text-xs text-emerald-200/80 mt-1 line-clamp-2">
+              <p className="text-xs text-rose-200/80 mt-1 line-clamp-2">
                 Corseted mermaid gowns, silk satin draped dresses & double-breasted power blazers.
               </p>
               <div className="mt-4 flex items-center text-xs text-zamu-gold-400 font-semibold gap-1 group-hover:translate-x-1 transition-transform">
@@ -221,7 +221,7 @@ export default function HomePage() {
               <h3 className="font-serif text-2xl font-bold text-white mt-2 group-hover:text-zamu-gold-300 transition-colors">
                 Men&apos;s Collection
               </h3>
-              <p className="text-xs text-emerald-200/80 mt-1 line-clamp-2">
+              <p className="text-xs text-rose-200/80 mt-1 line-clamp-2">
                 Italian velvet tuxedos, 3-piece safari linen suits & imperial embroidered Agbada.
               </p>
               <div className="mt-4 flex items-center text-xs text-zamu-gold-400 font-semibold gap-1 group-hover:translate-x-1 transition-transform">
@@ -246,7 +246,7 @@ export default function HomePage() {
               <h3 className="font-serif text-2xl font-bold text-white">
                 Request Custom Tailoring
               </h3>
-              <p className="text-xs text-emerald-200/80 leading-relaxed">
+              <p className="text-xs text-rose-200/80 leading-relaxed">
                 Have a dream outfit in mind? Send us your reference photos, measurements, and fabric preferences. Our atelier tailors will bring it to life with precision fittings.
               </p>
             </div>
@@ -308,7 +308,7 @@ export default function HomePage() {
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
               How Custom Tailoring Works
             </h2>
-            <p className="text-xs sm:text-sm text-emerald-300/70 mt-2">
+            <p className="text-xs sm:text-sm text-rose-200/70 mt-2">
               From your initial concept to the final handcrafted stitch, we deliver perfection.
             </p>
           </div>
@@ -322,7 +322,7 @@ export default function HomePage() {
                 <Layers className="w-5 h-5" />
               </div>
               <h4 className="font-serif text-base font-bold text-white">Select Style & Fabric</h4>
-              <p className="text-xs text-emerald-300/70 leading-relaxed">
+              <p className="text-xs text-rose-200/70 leading-relaxed">
                 Choose your garment silhouette (Suit, Gown, Tuxedo, Agbada) and luxury fabric (Italian Velvet, Silk, Wool).
               </p>
             </div>
@@ -334,7 +334,7 @@ export default function HomePage() {
                 <Ruler className="w-5 h-5" />
               </div>
               <h4 className="font-serif text-base font-bold text-white">Submit Measurements</h4>
-              <p className="text-xs text-emerald-300/70 leading-relaxed">
+              <p className="text-xs text-rose-200/70 leading-relaxed">
                 Follow our simple visual measurement guide or book a private fitting session at our Nairobi atelier.
               </p>
             </div>
@@ -346,7 +346,7 @@ export default function HomePage() {
                 <Scissors className="w-5 h-5" />
               </div>
               <h4 className="font-serif text-base font-bold text-white">Master Tailoring</h4>
-              <p className="text-xs text-emerald-300/70 leading-relaxed">
+              <p className="text-xs text-rose-200/70 leading-relaxed">
                 Our master cutters cut and stitch your garment, providing live milestone updates directly on the portal.
               </p>
             </div>
@@ -358,7 +358,7 @@ export default function HomePage() {
                 <Truck className="w-5 h-5" />
               </div>
               <h4 className="font-serif text-base font-bold text-white">Fitting & Delivery</h4>
-              <p className="text-xs text-emerald-300/70 leading-relaxed">
+              <p className="text-xs text-rose-200/70 leading-relaxed">
                 Receive your garment steamed in luxury packaging via courier or your preferred Bus Sacco countrywide.
               </p>
             </div>
@@ -413,26 +413,26 @@ export default function HomePage() {
                         className={`w-3.5 h-3.5 ${
                           idx < rev.rating
                             ? 'text-zamu-gold-400 fill-zamu-gold-400'
-                            : 'text-emerald-800'
+                            : 'text-rose-900'
                         }`}
                       />
                     ))}
                   </div>
                   {rev.verified_purchase && (
-                    <span className="text-[10px] text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-600/30 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                    <span className="text-[10px] text-rose-200 bg-rose-950/80 px-2 py-0.5 rounded border border-rose-700/30 flex items-center gap-1">
+                      <CheckCircle2 className="w-3 h-3 text-rose-300" />
                       <span>Verified Client</span>
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs text-emerald-100/90 leading-relaxed italic">
+                <p className="text-xs text-rose-100/90 leading-relaxed italic">
                   &quot;{rev.comment}&quot;
                 </p>
 
                 <div className="mt-4 pt-3 border-t border-zamu-gold-900/50 flex items-center justify-between text-xs">
                   <span className="font-serif font-bold text-white">{rev.customer_name}</span>
-                  <span className="text-[11px] text-emerald-400/60">{rev.customer_city}</span>
+                  <span className="text-[11px] text-rose-300/60">{rev.customer_city}</span>
                 </div>
               </div>
 
@@ -443,7 +443,7 @@ export default function HomePage() {
                     <Crown className="w-3 h-3 text-zamu-gold-400" />
                     <span>Zamu Wear Owner Reply</span>
                   </div>
-                  <p className="text-emerald-200/80 italic">
+                  <p className="text-rose-200/80 italic">
                     {rev.owner_reply}
                   </p>
                 </div>

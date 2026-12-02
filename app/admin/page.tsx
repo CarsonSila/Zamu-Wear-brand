@@ -52,7 +52,7 @@ export default function AdminDashboardPage() {
   const [formGender, setFormGender] = useState<GarmentGender>('women');
   const [formStockCount, setFormStockCount] = useState(10);
   const [formSizes, setFormSizes] = useState('XS, S, M, L, XL');
-  const [formColors, setFormColors] = useState('Emerald Green (#06231B), Gold (#D4AF37)');
+  const [formColors, setFormColors] = useState('Deep Maroon (#2D0A0A), Gold (#D4AF37)');
   const [formImage, setFormImage] = useState('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1000&auto=format&fit=crop');
   const [formMaterials, setFormMaterials] = useState('100% Italian Silk & Velvet');
 
@@ -109,7 +109,7 @@ export default function AdminDashboardPage() {
     setFormGender('women');
     setFormStockCount(10);
     setFormSizes('XS, S, M, L, XL');
-    setFormColors('Emerald Green (#06231B), Gold (#D4AF37)');
+    setFormColors('Deep Maroon (#2D0A0A), Gold (#D4AF37)');
     setFormImage('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1000&auto=format&fit=crop');
     setFormMaterials('100% Italian Silk & Velvet');
     setProductModalOpen(true);
@@ -141,7 +141,7 @@ export default function AdminDashboardPage() {
       if (match) {
         return { name: match[1].trim(), hex: match[2].trim() };
       }
-      return { name: c.trim(), hex: '#06231B' };
+      return { name: c.trim(), hex: '#2D0A0A' };
     });
 
     await dataService.saveProduct({
@@ -155,7 +155,7 @@ export default function AdminDashboardPage() {
       stock_count: Number(formStockCount),
       in_stock: Number(formStockCount) > 0,
       sizes: sizesArr.length > 0 ? sizesArr : ['M', 'L'],
-      colors: colorsArr.length > 0 ? colorsArr : [{ name: 'Emerald Green', hex: '#06231B' }],
+      colors: colorsArr.length > 0 ? colorsArr : [{ name: 'Deep Maroon', hex: '#2D0A0A' }],
       images: [formImage.trim()],
       materials: formMaterials.trim(),
     });
@@ -212,7 +212,7 @@ export default function AdminDashboardPage() {
               Zamu Wear Owner Command Center
             </h1>
           </div>
-          <p className="text-xs text-emerald-300/70 mt-1">
+          <p className="text-xs text-rose-200/70 mt-1">
             Real-time Inventory, Sacco Parcel Logistics, Bespoke Tailoring & Client Feedback
           </p>
         </div>
@@ -225,7 +225,7 @@ export default function AdminDashboardPage() {
                 loadAllData();
               }
             }}
-            className="px-3 py-2 bg-zamu-green-950 border border-zamu-gold-800/40 text-emerald-300 hover:text-white rounded-xl text-xs flex items-center gap-1.5 transition-colors"
+            className="px-3 py-2 bg-zamu-green-950 border border-zamu-gold-800/40 text-rose-200 hover:text-white rounded-xl text-xs flex items-center gap-1.5 transition-colors"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Reset Demo Seed</span>
@@ -246,19 +246,19 @@ export default function AdminDashboardPage() {
         
         {/* Metric 1: Revenue */}
         <div className="bg-zamu-green-950 p-5 rounded-3xl border border-zamu-gold-800/40 shadow-luxury space-y-2">
-          <div className="flex justify-between items-center text-xs text-emerald-400">
+          <div className="flex justify-between items-center text-xs text-rose-300">
             <span>Total Sales Revenue</span>
             <TrendingUp className="w-4 h-4 text-zamu-gold-400" />
           </div>
           <p className="font-serif text-2xl font-bold text-zamu-gold-400">
             {formatPrice(totalRevenue, currency)}
           </p>
-          <span className="text-[11px] text-emerald-300/70 block">From {orders.length} completed transactions</span>
+          <span className="text-[11px] text-rose-200/70 block">From {orders.length} completed transactions</span>
         </div>
 
         {/* Metric 2: Orders */}
         <div className="bg-zamu-green-950 p-5 rounded-3xl border border-zamu-gold-800/40 shadow-luxury space-y-2">
-          <div className="flex justify-between items-center text-xs text-emerald-400">
+          <div className="flex justify-between items-center text-xs text-rose-300">
             <span>Fulfillment Orders</span>
             <ShoppingCart className="w-4 h-4 text-zamu-gold-400" />
           </div>
@@ -272,28 +272,28 @@ export default function AdminDashboardPage() {
 
         {/* Metric 3: Bespoke Tailoring */}
         <div className="bg-zamu-green-950 p-5 rounded-3xl border border-zamu-gold-800/40 shadow-luxury space-y-2">
-          <div className="flex justify-between items-center text-xs text-emerald-400">
+          <div className="flex justify-between items-center text-xs text-rose-300">
             <span>Bespoke Tailoring Requests</span>
             <Scissors className="w-4 h-4 text-zamu-gold-400" />
           </div>
           <p className="font-serif text-2xl font-bold text-white">
             {tailoringRequests.length} Custom Requests
           </p>
-          <span className="text-[11px] text-emerald-300/70 block">
+          <span className="text-[11px] text-rose-200/70 block">
             {activeTailoringProjects.length} in atelier production
           </span>
         </div>
 
         {/* Metric 4: Out of Stock Alerts */}
         <div className="bg-zamu-green-950 p-5 rounded-3xl border border-zamu-gold-800/40 shadow-luxury space-y-2">
-          <div className="flex justify-between items-center text-xs text-emerald-400">
+          <div className="flex justify-between items-center text-xs text-rose-300">
             <span>Stock Inventory Status</span>
             <AlertCircle className="w-4 h-4 text-rose-400" />
           </div>
           <p className="font-serif text-2xl font-bold text-white">
             {products.length} Garments
           </p>
-          <span className={`text-[11px] font-bold block ${outOfStockProducts.length > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
+          <span className={`text-[11px] font-bold block ${outOfStockProducts.length > 0 ? 'text-rose-400' : 'text-rose-300'}`}>
             {outOfStockProducts.length} items out of stock
           </span>
         </div>
@@ -307,7 +307,7 @@ export default function AdminDashboardPage() {
           className={`px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
             activeTab === 'overview'
               ? 'bg-gold-gradient text-zamu-green-950 shadow-sm font-bold'
-              : 'text-emerald-300 hover:text-white'
+              : 'text-rose-200 hover:text-white'
           }`}
         >
           <TrendingUp className="w-4 h-4" />
@@ -319,7 +319,7 @@ export default function AdminDashboardPage() {
           className={`px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
             activeTab === 'products'
               ? 'bg-gold-gradient text-zamu-green-950 shadow-sm font-bold'
-              : 'text-emerald-300 hover:text-white'
+              : 'text-rose-200 hover:text-white'
           }`}
         >
           <Package className="w-4 h-4" />
@@ -331,7 +331,7 @@ export default function AdminDashboardPage() {
           className={`px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
             activeTab === 'orders'
               ? 'bg-gold-gradient text-zamu-green-950 shadow-sm font-bold'
-              : 'text-emerald-300 hover:text-white'
+              : 'text-rose-200 hover:text-white'
           }`}
         >
           <ShoppingCart className="w-4 h-4" />
@@ -343,7 +343,7 @@ export default function AdminDashboardPage() {
           className={`px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
             activeTab === 'tailoring'
               ? 'bg-gold-gradient text-zamu-green-950 shadow-sm font-bold'
-              : 'text-emerald-300 hover:text-white'
+              : 'text-rose-200 hover:text-white'
           }`}
         >
           <Scissors className="w-4 h-4" />
@@ -355,7 +355,7 @@ export default function AdminDashboardPage() {
           className={`px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 ${
             activeTab === 'reviews'
               ? 'bg-gold-gradient text-zamu-green-950 shadow-sm font-bold'
-              : 'text-emerald-300 hover:text-white'
+              : 'text-rose-200 hover:text-white'
           }`}
         >
           <MessageSquare className="w-4 h-4" />
@@ -388,13 +388,13 @@ export default function AdminDashboardPage() {
                   <div>
                     <span className="font-mono font-bold text-zamu-gold-300">{ord.order_number}</span>
                     <p className="text-white font-medium">{ord.customer_name}</p>
-                    <span className="text-[11px] text-emerald-400/70">
+                    <span className="text-[11px] text-rose-300/70">
                       {ord.delivery_type === 'sacco' ? `Sacco: ${ord.bus_sacco}` : 'Courier Delivery'}
                     </span>
                   </div>
                   <div className="text-right">
                     <span className="font-bold text-white block">{formatPrice(ord.total_amount, currency)}</span>
-                    <span className="text-[10px] uppercase font-bold text-emerald-300 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-600/40">
+                    <span className="text-[10px] uppercase font-bold text-rose-200 bg-rose-950 px-2 py-0.5 rounded border border-rose-700/40">
                       {ord.order_status.replace(/_/g, ' ')}
                     </span>
                   </div>
@@ -424,13 +424,13 @@ export default function AdminDashboardPage() {
                   <div>
                     <span className="font-mono font-bold text-zamu-gold-300">{req.request_number}</span>
                     <p className="text-white font-medium">{req.customer_name}</p>
-                    <p className="text-[11px] text-emerald-300/80 truncate max-w-[220px]">{req.garment_type}</p>
+                    <p className="text-[11px] text-rose-200/80 truncate max-w-[220px]">{req.garment_type}</p>
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] uppercase font-bold text-zamu-gold-300 bg-zamu-gold-500/20 px-2 py-0.5 rounded border border-zamu-gold-500/40 block">
                       {req.status.replace(/_/g, ' ')}
                     </span>
-                    <span className="text-[10px] text-emerald-400/60 block mt-1">
+                    <span className="text-[10px] text-rose-300/60 block mt-1">
                       {formatDate(req.created_at)}
                     </span>
                   </div>
@@ -449,7 +449,7 @@ export default function AdminDashboardPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zamu-gold-800/40">
             <div>
               <h3 className="font-serif text-xl font-bold text-white">Garment Catalog & Stock Visibility</h3>
-              <p className="text-xs text-emerald-300/70">
+              <p className="text-xs text-rose-200/70">
                 Manage ready-to-wear pieces, adjust stock counters, toggle out-of-stock, and add new luxury items.
               </p>
             </div>
@@ -477,7 +477,7 @@ export default function AdminDashboardPage() {
                   <th className="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zamu-green-900/50 text-emerald-100">
+              <tbody className="divide-y divide-zamu-green-900/50 text-rose-100">
                 {products.map((prod) => (
                   <tr key={prod.id} className="hover:bg-zamu-green-900/30">
                     <td className="p-3">
@@ -487,26 +487,26 @@ export default function AdminDashboardPage() {
                         </div>
                         <div>
                           <span className="font-serif font-bold text-white block">{prod.name}</span>
-                          <span className="text-[10px] text-emerald-400/60">Slug: {prod.slug}</span>
+                          <span className="text-[10px] text-rose-300/60">Slug: {prod.slug}</span>
                         </div>
                       </div>
                     </td>
-                    <td className="p-3 uppercase font-medium text-[11px] text-emerald-300">{prod.category}</td>
-                    <td className="p-3 uppercase font-medium text-[11px] text-emerald-300">{prod.gender}</td>
+                    <td className="p-3 uppercase font-medium text-[11px] text-rose-200">{prod.category}</td>
+                    <td className="p-3 uppercase font-medium text-[11px] text-rose-200">{prod.gender}</td>
                     <td className="p-3 font-bold text-zamu-gold-400">{formatPrice(prod.price, currency)}</td>
                     <td className="p-3">
                       {/* Live stock counter modifier */}
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => handleQuickStockUpdate(prod.id, prod.stock_count - 1)}
-                          className="w-6 h-6 rounded bg-zamu-green-900 border border-zamu-gold-800/40 flex items-center justify-center text-emerald-300 hover:text-white"
+                          className="w-6 h-6 rounded bg-zamu-green-900 border border-zamu-gold-800/40 flex items-center justify-center text-rose-200 hover:text-white"
                         >
                           -
                         </button>
                         <span className="font-bold text-white min-w-[20px] text-center">{prod.stock_count}</span>
                         <button
                           onClick={() => handleQuickStockUpdate(prod.id, prod.stock_count + 1)}
-                          className="w-6 h-6 rounded bg-zamu-green-900 border border-zamu-gold-800/40 flex items-center justify-center text-emerald-300 hover:text-white"
+                          className="w-6 h-6 rounded bg-zamu-green-900 border border-zamu-gold-800/40 flex items-center justify-center text-rose-200 hover:text-white"
                         >
                           +
                         </button>
@@ -514,7 +514,7 @@ export default function AdminDashboardPage() {
                     </td>
                     <td className="p-3">
                       {prod.in_stock && prod.stock_count > 0 ? (
-                        <span className="text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-[10px] bg-rose-950 text-rose-200 border border-rose-500/40 px-2 py-0.5 rounded-full font-bold">
                           In Stock
                         </span>
                       ) : (
@@ -556,7 +556,7 @@ export default function AdminDashboardPage() {
           
           <div>
             <h3 className="font-serif text-xl font-bold text-white">Client Orders & Parcel Fulfillment</h3>
-            <p className="text-xs text-emerald-300/70">
+            <p className="text-xs text-rose-200/70">
               Manage courier and Bus Sacco parcels (EasyCoach, 2NK, Guardian, etc.) with waybill tracking notes.
             </p>
           </div>
@@ -571,11 +571,11 @@ export default function AdminDashboardPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zamu-gold-900/50 text-xs">
                   <div>
                     <span className="font-mono font-bold text-zamu-gold-300 text-sm">{ord.order_number}</span>
-                    <span className="text-emerald-400/70 ml-2">Placed: {formatDateTime(ord.created_at)}</span>
+                    <span className="text-rose-300/70 ml-2">Placed: {formatDateTime(ord.created_at)}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-white">{formatPrice(ord.total_amount, currency)}</span>
-                    <span className="text-[10px] uppercase font-bold text-emerald-300 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-600/40">
+                    <span className="text-[10px] uppercase font-bold text-rose-200 bg-rose-950 px-2 py-0.5 rounded border border-rose-700/40">
                       Payment: {ord.payment_status} ({ord.payment_method}) {ord.mpesa_code ? `[${ord.mpesa_code}]` : ''}
                     </span>
                   </div>
@@ -584,19 +584,19 @@ export default function AdminDashboardPage() {
                 {/* Recipient & Delivery Logistics */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                   <div>
-                    <span className="text-emerald-400 uppercase text-[10px] block font-bold">Client Contact</span>
+                    <span className="text-rose-300 uppercase text-[10px] block font-bold">Client Contact</span>
                     <p className="font-bold text-white">{ord.customer_name}</p>
-                    <p className="text-emerald-300">{ord.phone}</p>
-                    <p className="text-emerald-300">{ord.email}</p>
+                    <p className="text-rose-200">{ord.phone}</p>
+                    <p className="text-rose-200">{ord.email}</p>
                   </div>
 
                   <div>
-                    <span className="text-emerald-400 uppercase text-[10px] block font-bold">Delivery Method</span>
+                    <span className="text-rose-300 uppercase text-[10px] block font-bold">Delivery Method</span>
                     {ord.delivery_type === 'sacco' ? (
                       <div className="space-y-0.5 text-white">
                         <p className="font-bold text-zamu-gold-300">{ord.bus_sacco}</p>
                         <p>Destination: {ord.destination_town}</p>
-                        <p className="font-mono text-emerald-300 text-[11px]">Collection ID: {ord.recipient_id}</p>
+                        <p className="font-mono text-rose-200 text-[11px]">Collection ID: {ord.recipient_id}</p>
                       </div>
                     ) : ord.delivery_type === 'courier' ? (
                       <div className="space-y-0.5 text-white">
@@ -611,7 +611,7 @@ export default function AdminDashboardPage() {
 
                   {/* Order Status Controller */}
                   <div>
-                    <span className="text-emerald-400 uppercase text-[10px] block font-bold mb-1">Update Status</span>
+                    <span className="text-rose-300 uppercase text-[10px] block font-bold mb-1">Update Status</span>
                     <select
                       value={ord.order_status}
                       onChange={(e) => handleUpdateOrderStatus(ord.id, e.target.value as any)}
@@ -637,7 +637,7 @@ export default function AdminDashboardPage() {
                     onBlur={(e) => handleUpdateOrderStatus(ord.id, ord.order_status, e.target.value)}
                     className="flex-1 bg-zamu-green-950 text-white text-xs px-3 py-2 rounded-xl border border-zamu-gold-800/40"
                   />
-                  <span className="text-[11px] text-emerald-400/60 self-center">
+                  <span className="text-[11px] text-rose-300/60 self-center">
                     (Auto-saved to customer tracking portal on blur)
                   </span>
                 </div>
@@ -654,7 +654,7 @@ export default function AdminDashboardPage() {
           
           <div>
             <h3 className="font-serif text-xl font-bold text-white">Bespoke Custom Tailoring Workstation</h3>
-            <p className="text-xs text-emerald-300/70">
+            <p className="text-xs text-rose-200/70">
               Review client design uploads, verify measurements, quote prices, and advance production milestones.
             </p>
           </div>
@@ -668,7 +668,7 @@ export default function AdminDashboardPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zamu-gold-900/50 text-xs">
                   <div>
                     <span className="font-mono font-bold text-zamu-gold-300 text-sm">{req.request_number}</span>
-                    <span className="text-emerald-400/70 ml-2">Submitted: {formatDateTime(req.created_at)}</span>
+                    <span className="text-rose-300/70 ml-2">Submitted: {formatDateTime(req.created_at)}</span>
                   </div>
                   <span className="text-xs uppercase font-bold text-zamu-gold-300 bg-zamu-gold-500/20 px-3 py-1 rounded-full border border-zamu-gold-500/40">
                     Status: {req.status.replace(/_/g, ' ')}
@@ -679,20 +679,20 @@ export default function AdminDashboardPage() {
                   
                   {/* Client Info & Garment Spec */}
                   <div className="space-y-2">
-                    <span className="text-emerald-400 uppercase text-[10px] font-bold block">Client & Style</span>
+                    <span className="text-rose-300 uppercase text-[10px] font-bold block">Client & Style</span>
                     <p className="font-bold text-white text-sm">{req.customer_name}</p>
-                    <p className="text-emerald-300">{req.phone} | {req.email}</p>
-                    <div className="pt-2 border-t border-emerald-900/40">
+                    <p className="text-rose-200">{req.phone} | {req.email}</p>
+                    <div className="pt-2 border-t border-rose-900/40">
                       <p className="text-white font-serif font-bold">{req.garment_type}</p>
-                      <p className="text-emerald-300">Fabric: {req.fabric_type}</p>
-                      <p className="text-emerald-300">Color: {req.color_preference}</p>
+                      <p className="text-rose-200">Fabric: {req.fabric_type}</p>
+                      <p className="text-rose-200">Color: {req.color_preference}</p>
                       {req.occasion_date && <p className="text-zamu-gold-300">Occasion: {formatDate(req.occasion_date)}</p>}
                     </div>
                   </div>
 
                   {/* Measurements */}
                   <div className="space-y-2">
-                    <span className="text-emerald-400 uppercase text-[10px] font-bold block">Submitted Measurements</span>
+                    <span className="text-rose-300 uppercase text-[10px] font-bold block">Submitted Measurements</span>
                     {req.measurements.studio_fitting ? (
                       <p className="text-zamu-gold-300 font-bold bg-zamu-green-950 p-2.5 rounded-xl border border-zamu-gold-500/30">
                         📍 Client requested In-Person Fitting at Nairobi Studio
@@ -710,13 +710,13 @@ export default function AdminDashboardPage() {
                       </div>
                     )}
                     {req.notes && (
-                      <p className="text-[11px] text-emerald-200 italic mt-1">&quot;{req.notes}&quot;</p>
+                      <p className="text-[11px] text-rose-200 italic mt-1">&quot;{req.notes}&quot;</p>
                     )}
                   </div>
 
                   {/* Reference Image & Status Controls */}
                   <div className="space-y-3">
-                    <span className="text-emerald-400 uppercase text-[10px] font-bold block">Design Photos & Milestone</span>
+                    <span className="text-rose-300 uppercase text-[10px] font-bold block">Design Photos & Milestone</span>
                     {req.reference_images && req.reference_images.length > 0 && (
                       <div className="flex gap-2">
                         {req.reference_images.map((img, i) => (
@@ -758,7 +758,7 @@ export default function AdminDashboardPage() {
           
           <div>
             <h3 className="font-serif text-xl font-bold text-white">Client Feedback & Owner Response Portal</h3>
-            <p className="text-xs text-emerald-300/70">
+            <p className="text-xs text-rose-200/70">
               Read customer recommendations, view ratings, and publish official verified Zamu Wear responses.
             </p>
           </div>
@@ -772,18 +772,18 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center justify-between text-xs">
                   <div>
                     <span className="font-serif font-bold text-white text-sm">{rev.customer_name}</span>
-                    <span className="text-emerald-400/60 ml-2">({rev.customer_city})</span>
+                    <span className="text-rose-300/60 ml-2">({rev.customer_city})</span>
                     {rev.product_name && (
                       <span className="text-zamu-gold-400 block text-[11px]">Outfit: {rev.product_name}</span>
                     )}
                   </div>
                   <div className="text-right">
                     <span className="text-zamu-gold-400 font-bold">{rev.rating} / 5 Stars</span>
-                    <span className="text-[10px] text-emerald-400/60 block">{formatDate(rev.created_at)}</span>
+                    <span className="text-[10px] text-rose-300/60 block">{formatDate(rev.created_at)}</span>
                   </div>
                 </div>
 
-                <p className="text-xs text-emerald-100/90 leading-relaxed italic">
+                <p className="text-xs text-rose-100/90 leading-relaxed italic">
                   &ldquo;{rev.comment}&rdquo;
                 </p>
 
@@ -794,7 +794,7 @@ export default function AdminDashboardPage() {
                       <Crown className="w-3.5 h-3.5 text-zamu-gold-400" />
                       <span>Published Owner Reply:</span>
                     </div>
-                    <p className="text-emerald-200/90 italic">{rev.owner_reply}</p>
+                    <p className="text-rose-200/90 italic">{rev.owner_reply}</p>
                   </div>
                 )}
 
@@ -817,7 +817,7 @@ export default function AdminDashboardPage() {
                       </button>
                       <button
                         onClick={() => setReplyReviewId(null)}
-                        className="px-4 py-1.5 bg-zamu-green-950 text-emerald-300 text-xs rounded-lg hover:text-white"
+                        className="px-4 py-1.5 bg-zamu-green-950 text-rose-200 text-xs rounded-lg hover:text-white"
                       >
                         Cancel
                       </button>
@@ -853,27 +853,27 @@ export default function AdminDashboardPage() {
                 <h3 className="font-serif text-lg font-bold text-white">
                   {editingProductId ? 'Edit Garment Details' : 'Add New Ready-to-Wear Garment'}
                 </h3>
-                <button onClick={() => setProductModalOpen(false)} className="text-emerald-400 hover:text-white">
+                <button onClick={() => setProductModalOpen(false)} className="text-rose-300 hover:text-white">
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               <form onSubmit={handleSaveProduct} className="space-y-3 text-xs">
                 <div>
-                  <label className="block text-emerald-200 mb-1">Garment Name *</label>
+                  <label className="block text-rose-200 mb-1">Garment Name *</label>
                   <input
                     type="text"
                     required
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    placeholder="e.g. Royal Emerald Velvet Tuxedo"
+                    placeholder="e.g. Maroon Sovereign Velvet Tuxedo or Burgundy Corseted Gown"
                     className="w-full bg-zamu-green-900 text-white px-3 py-2 rounded-xl border border-zamu-gold-800/40"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-emerald-200 mb-1">Category</label>
+                    <label className="block text-rose-200 mb-1">Category</label>
                     <select
                       value={formCategory}
                       onChange={(e) => setFormCategory(e.target.value as any)}
@@ -890,7 +890,7 @@ export default function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <label className="block text-emerald-200 mb-1">Gender</label>
+                    <label className="block text-rose-200 mb-1">Gender</label>
                     <select
                       value={formGender}
                       onChange={(e) => setFormGender(e.target.value as any)}
@@ -905,7 +905,7 @@ export default function AdminDashboardPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-emerald-200 mb-1">Price (KES) *</label>
+                    <label className="block text-rose-200 mb-1">Price (KES) *</label>
                     <input
                       type="number"
                       required
@@ -916,7 +916,7 @@ export default function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <label className="block text-emerald-200 mb-1">Stock Count (Units) *</label>
+                    <label className="block text-rose-200 mb-1">Stock Count (Units) *</label>
                     <input
                       type="number"
                       required
@@ -928,7 +928,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-emerald-200 mb-1">Available Sizes (Comma separated)</label>
+                  <label className="block text-rose-200 mb-1">Available Sizes (Comma separated)</label>
                   <input
                     type="text"
                     value={formSizes}
@@ -939,18 +939,18 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-emerald-200 mb-1">Colors (Name & Hex)</label>
+                  <label className="block text-rose-200 mb-1">Colors (Name & Hex)</label>
                   <input
                     type="text"
                     value={formColors}
                     onChange={(e) => setFormColors(e.target.value)}
-                    placeholder="Emerald Green (#06231B), Metallic Gold (#D4AF37)"
+                    placeholder="Deep Maroon (#2D0A0A), Metallic Gold (#D4AF37)"
                     className="w-full bg-zamu-green-900 text-white px-3 py-2 rounded-xl border border-zamu-gold-800/40"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-emerald-200 mb-1">Image URL</label>
+                  <label className="block text-rose-200 mb-1">Image URL</label>
                   <input
                     type="url"
                     value={formImage}
@@ -960,7 +960,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-emerald-200 mb-1">Description</label>
+                  <label className="block text-rose-200 mb-1">Description</label>
                   <textarea
                     rows={3}
                     value={formDescription}
@@ -973,7 +973,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setProductModalOpen(false)}
-                    className="px-4 py-2 bg-zamu-green-900 text-emerald-300 rounded-xl"
+                    className="px-4 py-2 bg-zamu-green-900 text-rose-200 rounded-xl"
                   >
                     Cancel
                   </button>

@@ -13,14 +13,16 @@ const config: Config = {
         foreground: "var(--foreground)",
         zamu: {
           green: {
-            950: "#03140E",
-            900: "#06231B",
-            800: "#0B382C",
-            700: "#104E3D",
-            600: "#1A6B54",
-            500: "#26896C",
-            100: "#E3F3EC",
-            50: "#F0F8F4",
+            // Renamed semantically but kept as "green" so all existing class references still resolve.
+            // Now maps to a rich maroon/burgundy palette.
+            950: "#1A0505",   // deepest maroon — page background
+            900: "#2D0A0A",   // dark maroon — card/surface backgrounds
+            800: "#4A1010",   // mid-dark maroon — hover surfaces
+            700: "#6B1818",   // mid maroon — borders on hover
+            600: "#8B1A1A",   // base maroon — primary brand accent
+            500: "#B22222",   // firebrick — active states
+            100: "#F5E6E6",   // light blush — rarely used
+            50:  "#FBF2F2",   // near-white blush
           },
           gold: {
             900: "#69510C",
@@ -32,12 +34,12 @@ const config: Config = {
             300: "#EED78C",
             200: "#F6EAB9",
             100: "#FAF4DC",
-            50: "#FCF9EE",
+            50:  "#FCF9EE",
           },
           charcoal: {
-            900: "#121313",
-            800: "#1E2020",
-            700: "#2B2E2E",
+            900: "#121010",
+            800: "#1E1818",
+            700: "#2B2020",
           },
           ivory: "#FAF8F5",
           sand: "#F4EFE6",
@@ -48,14 +50,14 @@ const config: Config = {
         sans: ["var(--font-montserrat)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        luxury: "0 10px 30px -10px rgba(6, 35, 27, 0.3)",
+        luxury: "0 10px 30px -10px rgba(45, 10, 10, 0.4)",
         gold: "0 0 25px rgba(212, 175, 55, 0.25)",
         "gold-lg": "0 0 40px rgba(212, 175, 55, 0.4)",
       },
       backgroundImage: {
         "gold-gradient": "linear-gradient(135deg, #ECC86B 0%, #D4AF37 50%, #A68020 100%)",
         "gold-shimmer": "linear-gradient(90deg, #D4AF37 0%, #FFF2B2 50%, #D4AF37 100%)",
-        "emerald-gradient": "linear-gradient(180deg, #06231B 0%, #03140E 100%)",
+        "emerald-gradient": "linear-gradient(180deg, #2D0A0A 0%, #1A0505 100%)",
       },
     },
   },

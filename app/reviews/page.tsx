@@ -96,7 +96,7 @@ export default function ReviewsPage() {
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
           Client Reviews & Atelier Responses
         </h1>
-        <p className="text-xs sm:text-sm text-emerald-200/80 max-w-xl mx-auto">
+        <p className="text-xs sm:text-sm text-rose-200/80 max-w-xl mx-auto">
           Read genuine experiences from our distinguished clientele across Kenya and discover personal responses from the Zamu Wear owner and head tailor.
         </p>
       </div>
@@ -109,7 +109,7 @@ export default function ReviewsPage() {
           </div>
           <div>
             <span className="font-serif text-3xl font-bold text-white">{averageRating} / 5.0</span>
-            <p className="text-xs text-emerald-300/70">Overall Client Satisfaction</p>
+            <p className="text-xs text-rose-200/70">Overall Client Satisfaction</p>
           </div>
         </div>
 
@@ -119,7 +119,7 @@ export default function ReviewsPage() {
           </div>
           <div>
             <span className="font-serif text-3xl font-bold text-white">100%</span>
-            <p className="text-xs text-emerald-300/70">Verified Tailoring Quality</p>
+            <p className="text-xs text-rose-200/70">Verified Tailoring Quality</p>
           </div>
         </div>
 
@@ -129,7 +129,7 @@ export default function ReviewsPage() {
           </div>
           <div>
             <span className="font-serif text-3xl font-bold text-white">100%</span>
-            <p className="text-xs text-emerald-300/70">Owner Feedback Engagement</p>
+            <p className="text-xs text-rose-200/70">Owner Feedback Engagement</p>
           </div>
         </div>
       </div>
@@ -142,14 +142,14 @@ export default function ReviewsPage() {
           
           {/* Filters */}
           <div className="flex items-center justify-between gap-3 bg-zamu-green-950 p-3 rounded-2xl border border-zamu-gold-800/40 text-xs">
-            <span className="text-emerald-300 font-medium">Filter by Rating:</span>
+            <span className="text-rose-200 font-medium">Filter by Rating:</span>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => setFilterRating('all')}
                 className={`px-3 py-1 rounded-xl transition-all font-semibold ${
                   filterRating === 'all'
                     ? 'bg-gold-gradient text-zamu-green-950 shadow-sm'
-                    : 'text-emerald-300 hover:text-white'
+                    : 'text-rose-200 hover:text-white'
                 }`}
               >
                 All ({reviews.length})
@@ -159,7 +159,7 @@ export default function ReviewsPage() {
                 className={`px-3 py-1 rounded-xl transition-all font-semibold ${
                   filterRating === 5
                     ? 'bg-gold-gradient text-zamu-green-950 shadow-sm'
-                    : 'text-emerald-300 hover:text-white'
+                    : 'text-rose-200 hover:text-white'
                 }`}
               >
                 5 Stars
@@ -169,7 +169,7 @@ export default function ReviewsPage() {
                 className={`px-3 py-1 rounded-xl transition-all font-semibold ${
                   filterRating === 4
                     ? 'bg-gold-gradient text-zamu-green-950 shadow-sm'
-                    : 'text-emerald-300 hover:text-white'
+                    : 'text-rose-200 hover:text-white'
                 }`}
               >
                 4 Stars
@@ -181,7 +181,7 @@ export default function ReviewsPage() {
           {loading ? (
             <div className="p-12 text-center text-zamu-gold-400">Loading reviews...</div>
           ) : filteredReviews.length === 0 ? (
-            <div className="p-8 rounded-2xl bg-zamu-green-950 border border-zamu-gold-800/30 text-center text-xs text-emerald-300">
+            <div className="p-8 rounded-2xl bg-zamu-green-950 border border-zamu-gold-800/30 text-center text-xs text-rose-200">
               No reviews found matching this filter.
             </div>
           ) : (
@@ -200,7 +200,7 @@ export default function ReviewsPage() {
                             className={`w-4 h-4 ${
                               idx < rev.rating
                                 ? 'text-zamu-gold-400 fill-zamu-gold-400'
-                                : 'text-emerald-900'
+                                : 'text-rose-900'
                             }`}
                           />
                         ))}
@@ -212,24 +212,24 @@ export default function ReviewsPage() {
                       )}
                     </div>
 
-                    <span className="text-[10px] text-emerald-400/60">
+                    <span className="text-[10px] text-rose-300/60">
                       {formatDate(rev.created_at)}
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed italic">
+                  <p className="text-xs sm:text-sm text-rose-100/90 leading-relaxed italic">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
 
-                  <div className="flex items-center justify-between text-xs pt-3 border-t border-emerald-900/40">
+                  <div className="flex items-center justify-between text-xs pt-3 border-t border-rose-900/40">
                     <div>
                       <span className="font-serif font-bold text-white">{rev.customer_name}</span>
-                      <span className="text-[11px] text-emerald-400/60 block">{rev.customer_city}</span>
+                      <span className="text-[11px] text-rose-300/60 block">{rev.customer_city}</span>
                     </div>
 
                     {rev.verified_purchase && (
-                      <span className="text-[10px] text-emerald-300 bg-emerald-950 px-2.5 py-1 rounded-full border border-emerald-500/40 flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                      <span className="text-[10px] text-rose-200 bg-rose-950 px-2.5 py-1 rounded-full border border-rose-500/40 flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3 text-rose-300" />
                         <span>Verified Buyer</span>
                       </span>
                     )}
@@ -244,12 +244,12 @@ export default function ReviewsPage() {
                           <span>Official Zamu Wear Response</span>
                         </div>
                         {rev.owner_replied_at && (
-                          <span className="text-[10px] text-emerald-400/60">
+                          <span className="text-[10px] text-rose-300/60">
                             {formatDate(rev.owner_replied_at)}
                           </span>
                         )}
                       </div>
-                      <p className="text-emerald-100 italic leading-relaxed text-xs">
+                      <p className="text-rose-100 italic leading-relaxed text-xs">
                         {rev.owner_reply}
                       </p>
                     </div>
@@ -273,17 +273,17 @@ export default function ReviewsPage() {
             </div>
 
             {success ? (
-              <div className="p-6 rounded-2xl bg-emerald-950 border border-emerald-500 text-center space-y-2 animate-fadeIn">
-                <Check className="w-8 h-8 text-emerald-400 mx-auto" />
+              <div className="p-6 rounded-2xl bg-rose-950 border border-rose-500 text-center space-y-2 animate-fadeIn">
+                <Check className="w-8 h-8 text-rose-300 mx-auto" />
                 <h4 className="font-serif text-base font-bold text-white">Thank You!</h4>
-                <p className="text-xs text-emerald-200">
+                <p className="text-xs text-rose-200">
                   Your recommendation has been published. The Zamu Wear owner will review and post a response shortly.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 text-xs">
                 <div>
-                  <label className="block text-emerald-200 mb-1.5 font-medium">Rating *</label>
+                  <label className="block text-rose-200 mb-1.5 font-medium">Rating *</label>
                   <div className="flex items-center gap-2 bg-zamu-green-900 p-2 rounded-xl border border-zamu-gold-800/40">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -296,7 +296,7 @@ export default function ReviewsPage() {
                           className={`w-6 h-6 ${
                             star <= rating
                               ? 'text-zamu-gold-400 fill-zamu-gold-400'
-                              : 'text-emerald-900'
+                              : 'text-rose-900'
                           }`}
                         />
                       </button>
@@ -308,7 +308,7 @@ export default function ReviewsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-emerald-200 mb-1 font-medium">Your Full Name *</label>
+                  <label className="block text-rose-200 mb-1 font-medium">Your Full Name *</label>
                   <input
                     type="text"
                     required
@@ -320,7 +320,7 @@ export default function ReviewsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-emerald-200 mb-1 font-medium">Your City / Region</label>
+                  <label className="block text-rose-200 mb-1 font-medium">Your City / Region</label>
                   <input
                     type="text"
                     placeholder="e.g. Karen, Nairobi / Mombasa / Kisumu"
@@ -331,10 +331,10 @@ export default function ReviewsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-emerald-200 mb-1 font-medium">Garment / Outfit Name</label>
+                  <label className="block text-rose-200 mb-1 font-medium">Garment / Outfit Name</label>
                   <input
                     type="text"
-                    placeholder="e.g. Emerald Sovereign Tuxedo or Bespoke Gown"
+                    placeholder="e.g. Maroon Sovereign Tuxedo or Bespoke Gown"
                     value={productName}
                     onChange={(e) => setProductName(e.target.value)}
                     className="w-full bg-zamu-green-900 text-white px-3 py-2.5 rounded-xl border border-zamu-gold-800/40 focus:outline-none focus:ring-1 focus:ring-zamu-gold-400"
@@ -342,7 +342,7 @@ export default function ReviewsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-emerald-200 mb-1 font-medium">Your Review / Experience *</label>
+                  <label className="block text-rose-200 mb-1 font-medium">Your Review / Experience *</label>
                   <textarea
                     required
                     rows={4}

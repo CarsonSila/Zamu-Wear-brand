@@ -83,7 +83,7 @@ function OrderTrackingContent() {
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
           Track Your Order or Bespoke Garment
         </h1>
-        <p className="text-xs sm:text-sm text-emerald-200/80 max-w-md mx-auto">
+        <p className="text-xs sm:text-sm text-rose-200/80 max-w-md mx-auto">
           Enter your Order Number (e.g. <span className="text-zamu-gold-400 font-mono font-bold">ZW-2026-8801</span>) or Bespoke Code (e.g. <span className="text-zamu-gold-400 font-mono font-bold">ZW-BESPOKE-0104</span>)
         </p>
       </div>
@@ -127,16 +127,16 @@ function OrderTrackingContent() {
           
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zamu-gold-800/40">
             <div>
-              <span className="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Ready-to-Wear Order</span>
+              <span className="text-[10px] uppercase tracking-widest text-rose-300 font-bold">Ready-to-Wear Order</span>
               <h2 className="font-serif text-2xl font-bold text-white mt-0.5">
                 Order <span className="font-mono text-zamu-gold-400">{order.order_number}</span>
               </h2>
-              <p className="text-xs text-emerald-300/70">Placed on {formatDateTime(order.created_at)}</p>
+              <p className="text-xs text-rose-200/70">Placed on {formatDateTime(order.created_at)}</p>
             </div>
 
             <div className="text-right">
-              <span className="text-[10px] uppercase text-emerald-400/80 block">Payment Status</span>
-              <span className="inline-block bg-emerald-900/80 text-emerald-200 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full uppercase">
+              <span className="text-[10px] uppercase text-rose-300/80 block">Payment Status</span>
+              <span className="inline-block bg-rose-900/80 text-rose-200 border border-rose-500/40 text-xs font-bold px-3 py-1 rounded-full uppercase">
                 {order.payment_status} ({order.payment_method})
               </span>
             </div>
@@ -149,16 +149,16 @@ function OrderTrackingContent() {
             </h4>
             
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-zamu-green-900/80 border border-emerald-500 text-emerald-200 space-y-1">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <div className="p-3.5 rounded-2xl bg-zamu-green-900/80 border border-rose-500 text-rose-200 space-y-1">
+                <CheckCircle2 className="w-4 h-4 text-rose-300" />
                 <p className="font-bold text-white">1. Order Confirmed</p>
-                <p className="text-[10px] text-emerald-400/70">M-PESA: {order.mpesa_code || 'Verified'}</p>
+                <p className="text-[10px] text-rose-300/70">M-PESA: {order.mpesa_code || 'Verified'}</p>
               </div>
 
               <div className={`p-3.5 rounded-2xl border text-xs space-y-1 ${
                 ['processing', 'dispatched_sacco', 'dispatched_courier', 'delivered'].includes(order.order_status)
-                  ? 'bg-zamu-green-900/80 border-emerald-500 text-emerald-200'
-                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-emerald-400/50'
+                  ? 'bg-zamu-green-900/80 border-rose-500 text-rose-200'
+                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-rose-300/50'
               }`}>
                 <Clock className="w-4 h-4 text-zamu-gold-400" />
                 <p className="font-bold text-white">2. Atelier Steaming</p>
@@ -167,8 +167,8 @@ function OrderTrackingContent() {
 
               <div className={`p-3.5 rounded-2xl border text-xs space-y-1 ${
                 ['dispatched_sacco', 'dispatched_courier', 'delivered'].includes(order.order_status)
-                  ? 'bg-zamu-green-900/80 border-emerald-500 text-emerald-200'
-                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-emerald-400/50'
+                  ? 'bg-zamu-green-900/80 border-rose-500 text-rose-200'
+                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-rose-300/50'
               }`}>
                 <Truck className="w-4 h-4 text-zamu-gold-400" />
                 <p className="font-bold text-white">3. Dispatched</p>
@@ -179,10 +179,10 @@ function OrderTrackingContent() {
 
               <div className={`p-3.5 rounded-2xl border text-xs space-y-1 ${
                 order.order_status === 'delivered'
-                  ? 'bg-emerald-900/80 border-emerald-400 text-emerald-200'
-                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-emerald-400/50'
+                  ? 'bg-rose-900/80 border-zamu-gold-400 text-rose-200'
+                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-rose-300/50'
               }`}>
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-rose-300" />
                 <p className="font-bold text-white">4. Delivered</p>
                 <p className="text-[10px]">Received by client</p>
               </div>
@@ -193,20 +193,20 @@ function OrderTrackingContent() {
           {order.dispatch_notes && (
             <div className="p-4 rounded-2xl bg-zamu-green-900/60 border border-zamu-gold-500/40 text-xs space-y-1">
               <strong className="text-zamu-gold-300 block">Atelier Dispatch Notes:</strong>
-              <p className="text-emerald-100">{order.dispatch_notes}</p>
+              <p className="text-rose-100">{order.dispatch_notes}</p>
             </div>
           )}
 
           {/* DELIVERY & RECIPIENT INFO */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-zamu-green-900/40 p-4 rounded-2xl border border-zamu-gold-800/30">
             <div>
-              <span className="text-emerald-400 block uppercase text-[10px]">Recipient</span>
+              <span className="text-rose-300 block uppercase text-[10px]">Recipient</span>
               <p className="font-bold text-white">{order.customer_name}</p>
-              <p className="text-emerald-300">{order.phone} | {order.email}</p>
+              <p className="text-rose-200">{order.phone} | {order.email}</p>
             </div>
 
             <div>
-              <span className="text-emerald-400 block uppercase text-[10px]">Destination / Sacco Details</span>
+              <span className="text-rose-300 block uppercase text-[10px]">Destination / Sacco Details</span>
               {order.delivery_type === 'sacco' ? (
                 <p className="text-white">
                   <strong>{order.bus_sacco}</strong> to <strong>{order.destination_town}</strong><br />
@@ -230,7 +230,7 @@ function OrderTrackingContent() {
                 </div>
                 <div className="flex-1">
                   <h5 className="font-serif font-bold text-white">{item.name}</h5>
-                  <p className="text-emerald-300 text-[11px]">
+                  <p className="text-rose-200 text-[11px]">
                     Size: {item.size} | Color: {item.color.name} | Qty: {item.quantity}
                   </p>
                 </div>
@@ -252,11 +252,11 @@ function OrderTrackingContent() {
               <h2 className="font-serif text-2xl font-bold text-white mt-0.5">
                 Request <span className="font-mono text-zamu-gold-400">{tailoringRequest.request_number}</span>
               </h2>
-              <p className="text-xs text-emerald-300/70">Submitted on {formatDateTime(tailoringRequest.created_at)}</p>
+              <p className="text-xs text-rose-200/70">Submitted on {formatDateTime(tailoringRequest.created_at)}</p>
             </div>
 
             <div className="text-right">
-              <span className="text-[10px] uppercase text-emerald-400/80 block">Current Stage</span>
+              <span className="text-[10px] uppercase text-rose-300/80 block">Current Stage</span>
               <span className="inline-block bg-zamu-gold-500/20 text-zamu-gold-300 border border-zamu-gold-500/50 text-xs font-bold px-3 py-1 rounded-full uppercase">
                 {tailoringRequest.status.replace(/_/g, ' ')}
               </span>
@@ -270,16 +270,16 @@ function OrderTrackingContent() {
             </h4>
             
             <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
-              <div className="p-3 rounded-2xl bg-zamu-green-900 border border-emerald-500 text-emerald-200">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 mb-1" />
+              <div className="p-3 rounded-2xl bg-zamu-green-900 border border-rose-500 text-rose-200">
+                <CheckCircle2 className="w-4 h-4 text-rose-300 mb-1" />
                 <p className="font-bold text-white">1. Design Review</p>
                 <p className="text-[10px]">Measurements analyzed</p>
               </div>
 
               <div className={`p-3 rounded-2xl border ${
                 ['fabric_sourced', 'cutting_and_tailoring', 'fitting_ready', 'completed'].includes(tailoringRequest.status)
-                  ? 'bg-zamu-green-900 border-emerald-500 text-emerald-200'
-                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-emerald-400/50'
+                  ? 'bg-zamu-green-900 border-rose-500 text-rose-200'
+                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-rose-300/50'
               }`}>
                 <Clock className="w-4 h-4 text-zamu-gold-400 mb-1" />
                 <p className="font-bold text-white">2. Fabric Sourced</p>
@@ -288,8 +288,8 @@ function OrderTrackingContent() {
 
               <div className={`p-3 rounded-2xl border ${
                 ['cutting_and_tailoring', 'fitting_ready', 'completed'].includes(tailoringRequest.status)
-                  ? 'bg-zamu-green-900 border-emerald-500 text-emerald-200'
-                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-emerald-400/50'
+                  ? 'bg-zamu-green-900 border-rose-500 text-rose-200'
+                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-rose-300/50'
               }`}>
                 <Scissors className="w-4 h-4 text-zamu-gold-400 mb-1" />
                 <p className="font-bold text-white">3. Master Tailoring</p>
@@ -298,8 +298,8 @@ function OrderTrackingContent() {
 
               <div className={`p-3 rounded-2xl border ${
                 ['fitting_ready', 'completed'].includes(tailoringRequest.status)
-                  ? 'bg-zamu-green-900 border-emerald-500 text-emerald-200'
-                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-emerald-400/50'
+                  ? 'bg-zamu-green-900 border-rose-500 text-rose-200'
+                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-rose-300/50'
               }`}>
                 <Crown className="w-4 h-4 text-zamu-gold-400 mb-1" />
                 <p className="font-bold text-white">4. Fitting Ready</p>
@@ -308,10 +308,10 @@ function OrderTrackingContent() {
 
               <div className={`p-3 rounded-2xl border ${
                 tailoringRequest.status === 'completed'
-                  ? 'bg-emerald-900/80 border-emerald-400 text-emerald-200'
-                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-emerald-400/50'
+                  ? 'bg-rose-900/80 border-zamu-gold-400 text-rose-200'
+                  : 'bg-zamu-green-950/40 border-zamu-gold-900/40 text-rose-300/50'
               }`}>
-                <Truck className="w-4 h-4 text-emerald-400 mb-1" />
+                <Truck className="w-4 h-4 text-rose-300 mb-1" />
                 <p className="font-bold text-white">5. Dispatched</p>
                 <p className="text-[10px]">Courier / Sacco</p>
               </div>
@@ -322,12 +322,12 @@ function OrderTrackingContent() {
           {tailoringRequest.quoted_price && (
             <div className="p-4 rounded-2xl bg-zamu-gold-500/10 border border-zamu-gold-500/40 flex items-center justify-between text-xs">
               <div>
-                <span className="text-emerald-300 block">Atelier Quoted Price:</span>
+                <span className="text-rose-200 block">Atelier Quoted Price:</span>
                 <span className="font-serif font-bold text-zamu-gold-400 text-lg">
                   {formatPrice(tailoringRequest.quoted_price, currency)}
                 </span>
               </div>
-              <span className="text-emerald-300/80 text-[11px] text-right">
+              <span className="text-rose-200/80 text-[11px] text-right">
                 {tailoringRequest.admin_notes || 'Price confirmed by Head Master Tailor'}
               </span>
             </div>
@@ -336,14 +336,14 @@ function OrderTrackingContent() {
           {/* DESIGN DETAILS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-zamu-green-900/40 p-4 rounded-2xl border border-zamu-gold-800/30">
             <div>
-              <span className="text-emerald-400 block uppercase text-[10px]">Garment Specifications</span>
+              <span className="text-rose-300 block uppercase text-[10px]">Garment Specifications</span>
               <p className="font-bold text-white">{tailoringRequest.garment_type}</p>
-              <p className="text-emerald-300">Fabric: {tailoringRequest.fabric_type}</p>
-              <p className="text-emerald-300">Color: {tailoringRequest.color_preference}</p>
+              <p className="text-rose-200">Fabric: {tailoringRequest.fabric_type}</p>
+              <p className="text-rose-200">Color: {tailoringRequest.color_preference}</p>
             </div>
 
             <div>
-              <span className="text-emerald-400 block uppercase text-[10px]">Occasion & Fitting</span>
+              <span className="text-rose-300 block uppercase text-[10px]">Occasion & Fitting</span>
               <p className="text-white">
                 Occasion Date: <strong>{formatDate(tailoringRequest.occasion_date)}</strong>
               </p>
@@ -374,7 +374,7 @@ function OrderTrackingContent() {
         <div className="p-8 rounded-3xl bg-zamu-green-950 border border-zamu-gold-800/40 text-center space-y-3 max-w-md mx-auto">
           <AlertCircle className="w-10 h-10 text-amber-400 mx-auto" />
           <h3 className="font-serif text-lg font-bold text-white">No Record Found</h3>
-          <p className="text-xs text-emerald-300/70">
+          <p className="text-xs text-rose-200/70">
             We couldn&apos;t find an active order or bespoke request matching &quot;{searchCode}&quot;. Please verify the code or contact our WhatsApp concierge.
           </p>
         </div>

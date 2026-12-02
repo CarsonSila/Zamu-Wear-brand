@@ -130,7 +130,7 @@ function ShopContent() {
           <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">
             Zamu Wear Collections
           </h1>
-          <p className="text-xs sm:text-sm text-emerald-300/70 mt-1">
+          <p className="text-xs sm:text-sm text-rose-200/70 mt-1">
             Showing <strong className="text-white">{filteredProducts.length}</strong> handcrafted luxury garments
           </p>
         </div>
@@ -156,7 +156,7 @@ function ShopContent() {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 selectedGender === g.id
                   ? 'bg-gold-gradient text-zamu-green-950 shadow-sm'
-                  : 'text-emerald-300 hover:text-white'
+                  : 'text-rose-200 hover:text-white'
               }`}
             >
               {g.name}
@@ -171,13 +171,13 @@ function ShopContent() {
             placeholder="Search dress, suit, fabric..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-zamu-green-900 text-white placeholder-emerald-400/50 pl-9 pr-4 py-2 rounded-xl border border-zamu-gold-800/40 text-xs focus:outline-none focus:ring-1 focus:ring-zamu-gold-400"
+            className="w-full bg-zamu-green-900 text-white placeholder-rose-300/50 pl-9 pr-4 py-2 rounded-xl border border-zamu-gold-800/40 text-xs focus:outline-none focus:ring-1 focus:ring-zamu-gold-400"
           />
           <Search className="w-4 h-4 text-zamu-gold-400 absolute left-3 top-2.5" />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-2 text-emerald-400 hover:text-white"
+              className="absolute right-2.5 top-2 text-rose-300 hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>
@@ -187,7 +187,7 @@ function ShopContent() {
         {/* In-Stock & Sorting */}
         <div className="flex items-center gap-3">
           {/* In Stock Toggle */}
-          <label className="flex items-center gap-2 text-xs text-emerald-200 cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-xs text-rose-200 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={inStockOnly}
@@ -222,7 +222,7 @@ function ShopContent() {
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all border ${
               selectedCategory === c.id
                 ? 'bg-zamu-gold-500/20 text-zamu-gold-300 border-zamu-gold-400 font-bold shadow-sm'
-                : 'bg-zamu-green-950 text-emerald-300/80 border-zamu-gold-900/40 hover:border-zamu-gold-600'
+                : 'bg-zamu-green-950 text-rose-200/80 border-zamu-gold-900/40 hover:border-zamu-gold-600'
             }`}
           >
             {c.name}
@@ -243,13 +243,13 @@ function ShopContent() {
             <Scissors className="w-8 h-8" />
           </div>
           <h3 className="font-serif text-xl font-bold text-white">No exact ready-to-wear match found</h3>
-          <p className="text-xs text-emerald-300/70 leading-relaxed">
+          <p className="text-xs text-rose-200/70 leading-relaxed">
             We haven&apos;t found a catalog item with your current filters, but our master atelier can hand-tailor your dream design from scratch!
           </p>
           <div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
             <button
               onClick={resetFilters}
-              className="px-4 py-2 bg-zamu-green-900 border border-zamu-gold-800/40 text-xs font-semibold rounded-xl text-emerald-200 hover:text-white"
+              className="px-4 py-2 bg-zamu-green-900 border border-zamu-gold-800/40 text-xs font-semibold rounded-xl text-rose-200 hover:text-white"
             >
               Reset Filters
             </button>
@@ -278,7 +278,7 @@ function ShopContent() {
           <h3 className="font-serif text-2xl font-bold text-white">
             Looking for a Specific Color or Custom Silhouette?
           </h3>
-          <p className="text-xs text-emerald-200/80 max-w-xl">
+          <p className="text-xs text-rose-200/80 max-w-xl">
             Our atelier tailors accept custom requests for weddings, galas, red carpet events, and corporate wardrobes. We offer home fittings in Nairobi or virtual measurement assistance.
           </p>
         </div>

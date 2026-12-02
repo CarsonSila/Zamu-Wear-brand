@@ -38,14 +38,14 @@ export function SizeGuideModal({ isOpen, onClose, gender = 'women' }: SizeGuideM
                 <h3 className="font-serif text-lg sm:text-xl font-bold text-zamu-gold-200">
                   Zamu Wear Atelier Size Guide
                 </h3>
-                <p className="text-xs text-emerald-300/70">
+                <p className="text-xs text-rose-200/70">
                   Precision measurement charts & fit recommendations
                 </p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="text-emerald-400 hover:text-white p-2 rounded-full hover:bg-white/10"
+              className="text-rose-300 hover:text-white p-2 rounded-full hover:bg-white/10"
             >
               <X className="w-5 h-5" />
             </button>
@@ -59,7 +59,7 @@ export function SizeGuideModal({ isOpen, onClose, gender = 'women' }: SizeGuideM
                 className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === 'women'
                     ? 'bg-gold-gradient text-zamu-green-950 shadow-sm'
-                    : 'text-emerald-300 hover:text-white'
+                    : 'text-rose-200 hover:text-white'
                 }`}
               >
                 Women&apos;s Sizing
@@ -69,7 +69,7 @@ export function SizeGuideModal({ isOpen, onClose, gender = 'women' }: SizeGuideM
                 className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === 'men'
                     ? 'bg-gold-gradient text-zamu-green-950 shadow-sm'
-                    : 'text-emerald-300 hover:text-white'
+                    : 'text-rose-200 hover:text-white'
                 }`}
               >
                 Men&apos;s Sizing
@@ -77,20 +77,20 @@ export function SizeGuideModal({ isOpen, onClose, gender = 'women' }: SizeGuideM
             </div>
 
             <div className="flex items-center bg-zamu-green-900 px-3 py-1 rounded-xl border border-zamu-gold-800/40 text-xs">
-              <span className="text-emerald-300/70 mr-2">Unit:</span>
+              <span className="text-rose-200/70 mr-2">Unit:</span>
               <button
                 onClick={() => setUnit('inches')}
                 className={`px-2 py-0.5 rounded font-bold ${
-                  unit === 'inches' ? 'text-zamu-gold-400' : 'text-emerald-400/60'
+                  unit === 'inches' ? 'text-zamu-gold-400' : 'text-rose-300/60'
                 }`}
               >
                 Inches (&quot;)
               </button>
-              <span className="text-emerald-700">|</span>
+              <span className="text-rose-700">|</span>
               <button
                 onClick={() => setUnit('cm')}
                 className={`px-2 py-0.5 rounded font-bold ${
-                  unit === 'cm' ? 'text-zamu-gold-400' : 'text-emerald-400/60'
+                  unit === 'cm' ? 'text-zamu-gold-400' : 'text-rose-300/60'
                 }`}
               >
                 Centimeters (cm)
@@ -111,7 +111,7 @@ export function SizeGuideModal({ isOpen, onClose, gender = 'women' }: SizeGuideM
                     <th className="p-3">Hips ({unit})</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zamu-green-900/50 text-emerald-100">
+                <tbody className="divide-y divide-zamu-green-900/50 text-rose-100">
                   <tr>
                     <td className="p-3 font-semibold text-zamu-gold-300">UK 6 (XS)</td>
                     <td className="p-3">US 2</td>
@@ -167,7 +167,7 @@ export function SizeGuideModal({ isOpen, onClose, gender = 'women' }: SizeGuideM
                     <th className="p-3">Sleeve ({unit})</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zamu-green-900/50 text-emerald-100">
+                <tbody className="divide-y divide-zamu-green-900/50 text-rose-100">
                   <tr>
                     <td className="p-3 font-semibold text-zamu-gold-300">38R (S)</td>
                     <td className="p-3">{unit === 'inches' ? '38"' : '96 cm'}</td>
@@ -211,7 +211,7 @@ export function SizeGuideModal({ isOpen, onClose, gender = 'women' }: SizeGuideM
           {/* BESPOKE CALLOUT */}
           <div className="mt-5 p-4 rounded-2xl bg-zamu-green-900/60 border border-zamu-gold-500/40 flex items-start gap-3">
             <Sparkles className="w-5 h-5 text-zamu-gold-400 shrink-0 mt-0.5" />
-            <div className="text-xs text-emerald-200">
+            <div className="text-xs text-rose-200">
               <strong className="text-zamu-gold-300 block mb-0.5">Need a Made-to-Measure Custom Fit?</strong>
               Every garment can be tailored to your precise body profile. Select &quot;Custom&quot; on any item or request bespoke tailoring from our master cutters.
             </div>

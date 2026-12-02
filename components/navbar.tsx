@@ -60,7 +60,7 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-4 text-[11px] justify-center">
-            <div className="flex items-center gap-1.5 text-emerald-200/80">
+            <div className="flex items-center gap-1.5 text-rose-200/80">
               <Truck className="w-3.5 h-3.5 text-zamu-gold-400" />
               <span>Doorstep Courier & Countrywide Bus Sacco Parcels</span>
             </div>
@@ -168,7 +168,7 @@ export function Navbar() {
                         ? 'text-zamu-gold-400 hover:text-zamu-gold-200 flex items-center gap-1.5 font-semibold bg-zamu-gold-500/10 px-3 py-1.5 rounded-full border border-zamu-gold-500/30 shadow-gold'
                         : isActive
                         ? 'text-zamu-gold-400 font-semibold'
-                        : 'text-emerald-100/80 hover:text-zamu-gold-300'
+                        : 'text-rose-100/80 hover:text-zamu-gold-300'
                     )}
                   >
                     {link.highlight && <Scissors className="w-3.5 h-3.5 text-zamu-gold-400" />}
@@ -186,7 +186,7 @@ export function Navbar() {
               {/* Search Toggle */}
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
-                className="text-emerald-200 hover:text-zamu-gold-400 transition-colors p-2 rounded-full hover:bg-white/5"
+                className="text-rose-200 hover:text-zamu-gold-400 transition-colors p-2 rounded-full hover:bg-white/5"
                 aria-label="Search Catalog"
               >
                 <Search className="w-5 h-5" />
@@ -195,7 +195,7 @@ export function Navbar() {
               {/* Wishlist Link */}
               <Link
                 href="/shop?wishlist=true"
-                className="relative text-emerald-200 hover:text-zamu-gold-400 transition-colors p-2 rounded-full hover:bg-white/5 hidden sm:block"
+                className="relative text-rose-200 hover:text-zamu-gold-400 transition-colors p-2 rounded-full hover:bg-white/5 hidden sm:block"
                 aria-label="Wishlist"
               >
                 <Heart className="w-5 h-5" />
@@ -238,7 +238,7 @@ export function Navbar() {
                   placeholder="Search velvet tuxedos, corseted gowns, blazers, fabric..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-zamu-green-950/90 text-white placeholder-emerald-400/50 pl-11 pr-24 py-2.5 rounded-full border border-zamu-gold-500/40 focus:outline-none focus:ring-2 focus:ring-zamu-gold-400 text-sm"
+                  className="w-full bg-zamu-green-950/90 text-white placeholder-rose-300/50 pl-11 pr-24 py-2.5 rounded-full border border-zamu-gold-500/40 focus:outline-none focus:ring-2 focus:ring-zamu-gold-400 text-sm"
                   autoFocus
                 />
                 <Search className="w-4 h-4 text-zamu-gold-400 absolute left-4 top-3.5" />
@@ -285,20 +285,20 @@ export function Navbar() {
               <span className="text-xs bg-zamu-gold-500 text-zamu-green-950 font-bold px-2 py-0.5 rounded">Bespoke</span>
             </Link>
 
-            <div className="space-y-1 pt-2 border-t border-emerald-800/40">
+            <div className="space-y-1 pt-2 border-t border-rose-800/40">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3 py-2 rounded-md text-sm uppercase tracking-wider text-emerald-100 hover:text-zamu-gold-300 hover:bg-white/5"
+                  className="block px-3 py-2 rounded-md text-sm uppercase tracking-wider text-rose-100 hover:text-zamu-gold-300 hover:bg-white/5"
                 >
                   {link.name}
                 </Link>
               ))}
             </div>
 
-            <div className="pt-3 border-t border-emerald-800/40 flex items-center justify-between text-xs text-emerald-300/80">
+            <div className="pt-3 border-t border-rose-800/40 flex items-center justify-between text-xs text-rose-200/80">
               <Link
                 href="/admin"
                 onClick={() => setMobileMenuOpen(false)}

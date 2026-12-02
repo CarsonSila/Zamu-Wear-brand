@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${playfair.variable} ${montserrat.variable} scroll-smooth`}>
-      <body className="min-h-screen flex flex-col bg-[#03140E] text-[#FAF8F5] antialiased selection:bg-zamu-gold-500 selection:text-zamu-green-950">
+      <body className="min-h-screen flex flex-col bg-[#1A0505] text-[#FAF8F5] antialiased selection:bg-zamu-gold-500 selection:text-zamu-green-950">
         <Navbar />
         <main className="flex-1">{children}</main>
         <CartDrawer />

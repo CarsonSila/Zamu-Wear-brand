@@ -63,7 +63,7 @@ export function CartDrawer() {
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
-              className="text-emerald-400 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors"
+              className="text-rose-300 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors"
               aria-label="Close Bag"
             >
               <X className="w-6 h-6" />
@@ -73,11 +73,11 @@ export function CartDrawer() {
           {/* FREE SHIPPING PROGRESS BAR */}
           <div className="bg-zamu-green-900/40 px-5 py-3 border-b border-zamu-gold-800/20 text-xs">
             {amountToFreeShipping > 0 ? (
-              <p className="text-emerald-200">
+              <p className="text-rose-200">
                 Add <span className="font-bold text-zamu-gold-400">{formatPrice(amountToFreeShipping, currency)}</span> more to qualify for <span className="text-zamu-gold-300 font-semibold">Free Express Courier</span>!
               </p>
             ) : (
-              <p className="text-emerald-300 font-semibold flex items-center gap-1.5">
+              <p className="text-rose-200 font-semibold flex items-center gap-1.5">
                 <Truck className="w-4 h-4 text-zamu-gold-400" />
                 <span>You unlocked Free Express Delivery!</span>
               </p>
@@ -98,7 +98,7 @@ export function CartDrawer() {
                   <ShoppingBag className="w-8 h-8" />
                 </div>
                 <h3 className="font-serif text-lg text-white">Your bag is empty</h3>
-                <p className="text-xs text-emerald-300/70 max-w-xs">
+                <p className="text-xs text-rose-200/70 max-w-xs">
                   Explore our luxury ready-to-wear collections or create a custom bespoke design.
                 </p>
                 <div className="flex flex-col gap-2 w-full pt-2">
@@ -144,7 +144,7 @@ export function CartDrawer() {
                         </h4>
                         <button
                           onClick={() => removeFromCart(item.id)}
-                          className="text-emerald-500 hover:text-rose-400 p-1 -mt-1 -mr-1 transition-colors"
+                          className="text-rose-400 hover:text-rose-400 p-1 -mt-1 -mr-1 transition-colors"
                           title="Remove item"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -152,7 +152,7 @@ export function CartDrawer() {
                       </div>
 
                       {/* Variant tags */}
-                      <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-emerald-300">
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-rose-200">
                         <span className="bg-zamu-green-950/80 px-2 py-0.5 rounded border border-zamu-gold-800/40">
                           Size: <strong className="text-zamu-gold-300">{item.size}</strong>
                         </span>
@@ -175,7 +175,7 @@ export function CartDrawer() {
                       <div className="flex items-center border border-zamu-gold-700/40 rounded bg-zamu-green-950 text-xs">
                         <button
                           onClick={() => updateQuantity(item.id, -1)}
-                          className="px-2 py-1 text-emerald-300 hover:text-white hover:bg-white/10"
+                          className="px-2 py-1 text-rose-200 hover:text-white hover:bg-white/10"
                           disabled={item.quantity <= 1}
                         >
                           <Minus className="w-3 h-3" />
@@ -185,7 +185,7 @@ export function CartDrawer() {
                         </span>
                         <button
                           onClick={() => updateQuantity(item.id, 1)}
-                          className="px-2 py-1 text-emerald-300 hover:text-white hover:bg-white/10"
+                          className="px-2 py-1 text-rose-200 hover:text-white hover:bg-white/10"
                           disabled={item.quantity >= item.maxStock}
                         >
                           <Plus className="w-3 h-3" />
@@ -201,7 +201,7 @@ export function CartDrawer() {
           {/* DRAWER FOOTER / TOTALS */}
           {cart.length > 0 && (
             <div className="p-5 border-t border-zamu-gold-700/40 bg-zamu-green-900/70 space-y-3">
-              <div className="space-y-1.5 text-xs text-emerald-200">
+              <div className="space-y-1.5 text-xs text-rose-200">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span className="font-semibold text-white">{formatPrice(subtotal, currency)}</span>
@@ -213,7 +213,7 @@ export function CartDrawer() {
                   </span>
                   <span>
                     {deliveryFee === 0 ? (
-                      <span className="text-emerald-300 font-bold uppercase">Free</span>
+                      <span className="text-rose-200 font-bold uppercase">Free</span>
                     ) : (
                       formatPrice(deliveryFee, currency)
                     )}
@@ -235,7 +235,7 @@ export function CartDrawer() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-emerald-400/80 pt-1">
+              <div className="flex items-center justify-center gap-2 text-[11px] text-rose-300/80 pt-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-zamu-gold-400" />
                 <span>M-PESA STK Push & Card Protection Verified</span>
               </div>

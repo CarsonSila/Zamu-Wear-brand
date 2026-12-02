@@ -106,13 +106,13 @@ export function MpesaModal({ isOpen, onClose, phone, amount, onSuccess }: MpesaM
                 <h3 className="font-serif text-base font-bold text-white">
                   Lipa na M-PESA STK Push
                 </h3>
-                <p className="text-[11px] text-emerald-300/80">
+                <p className="text-[11px] text-rose-200/80">
                   Instant Safaricom Daraja 2.0 Integration
                 </p>
               </div>
             </div>
             <div className="text-right">
-              <span className="text-[10px] text-emerald-400 block uppercase">Amount Due</span>
+              <span className="text-[10px] text-rose-300 block uppercase">Amount Due</span>
               <span className="text-sm font-bold text-zamu-gold-400">{formatPrice(amount)}</span>
             </div>
           </div>
@@ -133,7 +133,7 @@ export function MpesaModal({ isOpen, onClose, phone, amount, onSuccess }: MpesaM
                 <h4 className="font-semibold text-white text-base">
                   Check your phone: <span className="text-zamu-gold-300 font-mono">{phone}</span>
                 </h4>
-                <p className="text-xs text-emerald-200/80 max-w-xs mx-auto mt-1 leading-relaxed">
+                <p className="text-xs text-rose-200/80 max-w-xs mx-auto mt-1 leading-relaxed">
                   A payment prompt of <strong className="text-white">{formatPrice(amount)}</strong> has been sent to your handset. Please enter your 4-digit M-PESA PIN to complete payment.
                 </p>
               </div>
@@ -158,7 +158,7 @@ export function MpesaModal({ isOpen, onClose, phone, amount, onSuccess }: MpesaM
                 <button
                   type="button"
                   onClick={() => setStep('manual')}
-                  className="w-full py-2 text-xs text-emerald-300 hover:text-white transition-colors"
+                  className="w-full py-2 text-xs text-rose-200 hover:text-white transition-colors"
                 >
                   Didn&apos;t get the prompt? Use Manual Till / Paybill
                 </button>
@@ -172,29 +172,29 @@ export function MpesaModal({ isOpen, onClose, phone, amount, onSuccess }: MpesaM
             <div className="py-4 space-y-4">
               <div className="bg-zamu-green-900/60 p-4 rounded-2xl border border-zamu-gold-800/40 space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-emerald-300">Buy Goods Till No:</span>
+                  <span className="text-rose-200">Buy Goods Till No:</span>
                   <div className="flex items-center gap-2">
                     <span className="font-mono font-bold text-zamu-gold-300 text-sm">{tillNumber}</span>
                     <button
                       type="button"
                       onClick={() => copyToClipboard(tillNumber)}
-                      className="p-1 text-emerald-400 hover:text-white"
+                      className="p-1 text-rose-300 hover:text-white"
                       title="Copy Till"
                     >
-                      {copiedTill ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedTill ? <Check className="w-3.5 h-3.5 text-rose-300" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs border-t border-emerald-800/40 pt-2">
-                  <span className="text-emerald-300">Paybill No / Acc:</span>
+                <div className="flex items-center justify-between text-xs border-t border-rose-800/40 pt-2">
+                  <span className="text-rose-200">Paybill No / Acc:</span>
                   <span className="font-mono text-white text-xs">
                     {paybillNumber} / <strong className="text-zamu-gold-300">{accountNumber}</strong>
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs border-t border-emerald-800/40 pt-2">
-                  <span className="text-emerald-300">Amount:</span>
+                <div className="flex items-center justify-between text-xs border-t border-rose-800/40 pt-2">
+                  <span className="text-rose-200">Amount:</span>
                   <span className="font-bold text-zamu-gold-400 text-xs">{formatPrice(amount)}</span>
                 </div>
               </div>
@@ -202,7 +202,7 @@ export function MpesaModal({ isOpen, onClose, phone, amount, onSuccess }: MpesaM
               {/* Form to submit transaction code */}
               <form onSubmit={handleManualSubmit} className="space-y-3">
                 <div>
-                  <label className="block text-xs text-emerald-200 mb-1 font-medium">
+                  <label className="block text-xs text-rose-200 mb-1 font-medium">
                     Enter M-PESA Confirmation Code:
                   </label>
                   <input
@@ -230,7 +230,7 @@ export function MpesaModal({ isOpen, onClose, phone, amount, onSuccess }: MpesaM
                   setStep('prompting');
                   setCountdown(45);
                 }}
-                className="w-full text-center text-xs text-emerald-400 hover:text-white flex items-center justify-center gap-1.5 pt-1"
+                className="w-full text-center text-xs text-rose-300 hover:text-white flex items-center justify-center gap-1.5 pt-1"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Resend STK Push Prompt</span>
@@ -249,10 +249,10 @@ export function MpesaModal({ isOpen, onClose, phone, amount, onSuccess }: MpesaM
                 <h4 className="font-serif text-lg font-bold text-zamu-gold-300">
                   Payment Verified Successfully!
                 </h4>
-                <p className="text-xs text-emerald-200 mt-1">
+                <p className="text-xs text-rose-200 mt-1">
                   M-PESA Receipt Code: <span className="font-mono font-bold text-white text-sm">{mpesaReceiptCode}</span>
                 </p>
-                <p className="text-[11px] text-emerald-400/80 mt-2">
+                <p className="text-[11px] text-rose-300/80 mt-2">
                   Processing your order and preparing dispatch...
                 </p>
               </div>
@@ -260,7 +260,7 @@ export function MpesaModal({ isOpen, onClose, phone, amount, onSuccess }: MpesaM
           )}
 
           {/* Footer security badge */}
-          <div className="pt-4 border-t border-zamu-gold-900/60 flex items-center justify-center gap-2 text-[11px] text-emerald-400/80">
+          <div className="pt-4 border-t border-zamu-gold-900/60 flex items-center justify-center gap-2 text-[11px] text-rose-300/80">
             <ShieldCheck className="w-3.5 h-3.5 text-zamu-gold-400" />
             <span>Encrypted Safaricom Daraja SSL Verification</span>
           </div>

@@ -64,7 +64,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
         if (prod) {
           setProduct(prod);
           setSelectedSize(prod.sizes[0] || 'M');
-          setSelectedColor(prod.colors[0] || { name: 'Standard', hex: '#06231B' });
+          setSelectedColor(prod.colors[0] || { name: 'Standard', hex: '#2D0A0A' });
 
           const allReviews = await dataService.getReviews();
           const prodReviews = allReviews.filter((r) => r.product_id === prod.id || r.product_name === prod.name);
@@ -95,7 +95,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
     return (
       <div className="max-w-2xl mx-auto py-24 px-4 text-center space-y-4">
         <h2 className="font-serif text-2xl font-bold text-white">Garment Not Found</h2>
-        <p className="text-xs text-emerald-300">
+        <p className="text-xs text-rose-200">
           The requested luxury piece is no longer available in the active catalog.
         </p>
         <Link
@@ -166,7 +166,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
       
       {/* Back link */}
-      <div className="flex items-center justify-between text-xs text-emerald-300/80">
+      <div className="flex items-center justify-between text-xs text-rose-200/80">
         <Link href="/shop" className="hover:text-zamu-gold-400 flex items-center gap-1">
           <ChevronLeft className="w-4 h-4" />
           <span>Back to Collections</span>
@@ -206,7 +206,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                   <span>Only {product.stock_count} Pieces Remaining</span>
                 </span>
               ) : (
-                <span className="bg-emerald-950/90 text-emerald-300 border border-emerald-500/50 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md">
+                <span className="bg-rose-950/90 text-rose-200 border border-rose-500/50 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full backdrop-blur-md">
                   In Stock ({product.stock_count} units available)
                 </span>
               )}
@@ -268,7 +268,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
             </h1>
 
             {product.tagline && (
-              <p className="text-xs sm:text-sm text-emerald-200/80 italic mt-1 font-serif">
+              <p className="text-xs sm:text-sm text-rose-200/80 italic mt-1 font-serif">
                 &ldquo;{product.tagline}&rdquo;
               </p>
             )}
@@ -276,13 +276,13 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
             {/* Price section with live quantity recalculation */}
             <div className="mt-4 p-4 rounded-2xl bg-zamu-green-950 border border-zamu-gold-800/40 flex items-baseline justify-between">
               <div>
-                <span className="text-[10px] text-emerald-400/80 uppercase block tracking-wider">Unit Price</span>
+                <span className="text-[10px] text-rose-300/80 uppercase block tracking-wider">Unit Price</span>
                 <div className="flex items-baseline gap-2">
                   <span className="font-serif text-2xl font-bold text-zamu-gold-400">
                     {formatPrice(product.price, currency)}
                   </span>
                   {product.original_price && product.original_price > product.price && (
-                    <span className="text-sm text-emerald-500/60 line-through">
+                    <span className="text-sm text-rose-400/60 line-through">
                       {formatPrice(product.original_price, currency)}
                     </span>
                   )}
@@ -291,7 +291,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
 
               {quantity > 1 && (
                 <div className="text-right">
-                  <span className="text-[10px] text-emerald-400/80 uppercase block tracking-wider">
+                  <span className="text-[10px] text-rose-300/80 uppercase block tracking-wider">
                     Total for {quantity} items
                   </span>
                   <span className="font-serif text-xl font-bold text-zamu-gold-300">
@@ -302,14 +302,14 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+          <p className="text-xs sm:text-sm text-rose-100/90 leading-relaxed">
             {product.description}
           </p>
 
           {/* 1. COLOR PICKER BAR */}
           <div className="space-y-2 pt-2 border-t border-zamu-gold-900/50">
             <div className="flex justify-between items-center text-xs">
-              <span className="text-emerald-200 font-medium">
+              <span className="text-rose-200 font-medium">
                 Select Color: <strong className="text-zamu-gold-300">{selectedColor?.name}</strong>
               </span>
             </div>
@@ -323,7 +323,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                     'flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all',
                     selectedColor?.name === color.name
                       ? 'bg-zamu-green-900 border-zamu-gold-400 shadow-gold text-white'
-                      : 'bg-zamu-green-950/80 border-zamu-gold-900/40 text-emerald-300/80 hover:border-zamu-gold-600'
+                      : 'bg-zamu-green-950/80 border-zamu-gold-900/40 text-rose-200/80 hover:border-zamu-gold-600'
                   )}
                 >
                   <span
@@ -339,7 +339,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
           {/* 2. SIZE PICKER BAR */}
           <div className="space-y-2 pt-2 border-t border-zamu-gold-900/50">
             <div className="flex justify-between items-center text-xs">
-              <span className="text-emerald-200 font-medium">
+              <span className="text-rose-200 font-medium">
                 Select Size: <strong className="text-zamu-gold-300">{selectedSize}</strong>
               </span>
 
@@ -362,7 +362,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                     'py-2.5 px-2 rounded-xl text-xs font-bold transition-all border text-center',
                     selectedSize === size
                       ? 'bg-gold-gradient text-zamu-green-950 border-zamu-gold-400 shadow-gold'
-                      : 'bg-zamu-green-950 text-emerald-200 border-zamu-gold-800/40 hover:bg-zamu-green-900'
+                      : 'bg-zamu-green-950 text-rose-200 border-zamu-gold-800/40 hover:bg-zamu-green-900'
                   )}
                 >
                   {size}
@@ -374,14 +374,14 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
           {/* 3. QUANTITY STEPPER BAR & LIVE PRICE UPDATE */}
           {!isOutOfStock && (
             <div className="flex items-center justify-between p-3 rounded-2xl bg-zamu-green-950 border border-zamu-gold-800/40">
-              <span className="text-xs text-emerald-200 font-medium">Quantity</span>
+              <span className="text-xs text-rose-200 font-medium">Quantity</span>
               
               <div className="flex items-center gap-3">
                 <div className="flex items-center border border-zamu-gold-700/50 rounded-xl bg-zamu-green-900 overflow-hidden">
                   <button
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     disabled={quantity <= 1}
-                    className="p-2 text-emerald-300 hover:text-white disabled:opacity-30"
+                    className="p-2 text-rose-200 hover:text-white disabled:opacity-30"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="w-4 h-4" />
@@ -392,7 +392,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                   <button
                     onClick={() => setQuantity((q) => Math.min(product.stock_count, q + 1))}
                     disabled={quantity >= product.stock_count}
-                    className="p-2 text-emerald-300 hover:text-white disabled:opacity-30"
+                    className="p-2 text-rose-200 hover:text-white disabled:opacity-30"
                     aria-label="Increase quantity"
                   >
                     <Plus className="w-4 h-4" />
@@ -400,7 +400,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] text-emerald-400 block uppercase">Subtotal</span>
+                  <span className="text-[10px] text-rose-300 block uppercase">Subtotal</span>
                   <span className="text-sm font-bold text-zamu-gold-400">
                     {formatPrice(totalPrice, currency)}
                   </span>
@@ -434,7 +434,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                   className={cn(
                     'py-4 px-6 rounded-2xl font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 border shadow-sm',
                     addedAnimation
-                      ? 'bg-emerald-600 text-white border-emerald-500'
+                      ? 'bg-rose-700 text-white border-rose-500'
                       : 'bg-zamu-green-900 border-zamu-gold-500/50 text-zamu-gold-300 hover:bg-zamu-green-800'
                   )}
                 >
@@ -463,7 +463,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
             {/* Custom Tailoring Alternative Option */}
             <Link
               href={`/custom-tailoring?garment=${encodeURIComponent(product.name)}`}
-              className="w-full py-2.5 px-4 rounded-xl bg-zamu-green-950 border border-zamu-gold-700/30 text-emerald-300 hover:text-white text-xs flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-2.5 px-4 rounded-xl bg-zamu-green-950 border border-zamu-gold-700/30 text-rose-200 hover:text-white text-xs flex items-center justify-center gap-2 transition-colors"
             >
               <Scissors className="w-3.5 h-3.5 text-zamu-gold-400" />
               <span>Want this with custom fabric or measurements? Request Bespoke Studio</span>
@@ -473,7 +473,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
           {/* 5. ATELIER CRAFTSMANSHIP & CARE ACCORDION */}
           <div className="border-t border-zamu-gold-800/40 pt-4 space-y-3 text-xs">
             {product.materials && (
-              <div className="flex items-start gap-2 text-emerald-200">
+              <div className="flex items-start gap-2 text-rose-200">
                 <Sparkles className="w-4 h-4 text-zamu-gold-400 shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white block font-medium">Materials & Weave</strong>
@@ -483,7 +483,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
             )}
 
             {product.care_instructions && (
-              <div className="flex items-start gap-2 text-emerald-200">
+              <div className="flex items-start gap-2 text-rose-200">
                 <ShieldCheck className="w-4 h-4 text-zamu-gold-400 shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white block font-medium">Garment Care</strong>
@@ -492,7 +492,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
               </div>
             )}
 
-            <div className="flex items-start gap-2 text-emerald-200">
+            <div className="flex items-start gap-2 text-rose-200">
               <Truck className="w-4 h-4 text-zamu-gold-400 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-white block font-medium">Delivery Logistics</strong>
@@ -523,7 +523,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
               <Star className="w-4 h-4 fill-zamu-gold-400" />
               <span className="font-bold text-sm text-white">4.9</span>
             </div>
-            <span className="text-xs text-emerald-300/70">
+            <span className="text-xs text-rose-200/70">
               ({reviews.length} Verified Reviews)
             </span>
           </div>
@@ -534,7 +534,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
           {/* REVIEWS FEED (7 COLS) */}
           <div className="lg:col-span-7 space-y-4">
             {reviews.length === 0 ? (
-              <div className="p-8 rounded-2xl bg-zamu-green-950 border border-zamu-gold-800/30 text-center text-xs text-emerald-300/70">
+              <div className="p-8 rounded-2xl bg-zamu-green-950 border border-zamu-gold-800/30 text-center text-xs text-rose-200/70">
                 Be the first distinguished client to review this piece!
               </div>
             ) : (
@@ -551,23 +551,23 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                           className={`w-3.5 h-3.5 ${
                             i < rev.rating
                               ? 'text-zamu-gold-400 fill-zamu-gold-400'
-                              : 'text-emerald-900'
+                              : 'text-rose-900'
                           }`}
                         />
                       ))}
                     </div>
-                    <span className="text-[10px] text-emerald-400/60">
+                    <span className="text-[10px] text-rose-300/60">
                       {formatDate(rev.created_at)}
                     </span>
                   </div>
 
-                  <p className="text-xs text-emerald-100/90 leading-relaxed italic">
+                  <p className="text-xs text-rose-100/90 leading-relaxed italic">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
 
-                  <div className="flex items-center justify-between text-xs pt-2 border-t border-emerald-900/40">
+                  <div className="flex items-center justify-between text-xs pt-2 border-t border-rose-900/40">
                     <span className="font-serif font-bold text-white">{rev.customer_name}</span>
-                    <span className="text-[10px] text-emerald-400/60">{rev.customer_city}</span>
+                    <span className="text-[10px] text-rose-300/60">{rev.customer_city}</span>
                   </div>
 
                   {/* Owner Verified Reply */}
@@ -577,7 +577,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                         <Crown className="w-3 h-3 text-zamu-gold-400" />
                         <span>Zamu Wear Owner Reply</span>
                       </div>
-                      <p className="text-emerald-200/90 text-xs italic">
+                      <p className="text-rose-200/90 text-xs italic">
                         {rev.owner_reply}
                       </p>
                     </div>
@@ -597,17 +597,17 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
             </div>
 
             {reviewSuccess ? (
-              <div className="p-4 rounded-xl bg-emerald-950 border border-emerald-500 text-xs text-emerald-200 text-center space-y-1 animate-fadeIn">
-                <Check className="w-5 h-5 text-emerald-400 mx-auto" />
+              <div className="p-4 rounded-xl bg-rose-950 border border-rose-500 text-xs text-rose-200 text-center space-y-1 animate-fadeIn">
+                <Check className="w-5 h-5 text-rose-300 mx-auto" />
                 <p className="font-bold">Thank you for your feedback!</p>
-                <p className="text-[11px] text-emerald-300/80">
+                <p className="text-[11px] text-rose-200/80">
                   Your recommendation has been submitted for Zamu Wear.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleReviewSubmit} className="space-y-3">
                 <div>
-                  <label className="block text-xs text-emerald-200 mb-1">Your Rating</label>
+                  <label className="block text-xs text-rose-200 mb-1">Your Rating</label>
                   <div className="flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -620,7 +620,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                           className={`w-5 h-5 ${
                             star <= newRating
                               ? 'text-zamu-gold-400 fill-zamu-gold-400'
-                              : 'text-emerald-800'
+                              : 'text-rose-900'
                           }`}
                         />
                       </button>
@@ -629,7 +629,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs text-emerald-200 mb-1">Your Full Name</label>
+                  <label className="block text-xs text-rose-200 mb-1">Your Full Name</label>
                   <input
                     type="text"
                     required
@@ -641,7 +641,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs text-emerald-200 mb-1">Your City / Location</label>
+                  <label className="block text-xs text-rose-200 mb-1">Your City / Location</label>
                   <input
                     type="text"
                     placeholder="e.g. Westlands, Nairobi or Kisumu"
@@ -652,7 +652,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs text-emerald-200 mb-1">Your Feedback & Review</label>
+                  <label className="block text-xs text-rose-200 mb-1">Your Feedback & Review</label>
                   <textarea
                     required
                     rows={3}

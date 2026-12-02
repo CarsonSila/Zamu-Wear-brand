@@ -17,7 +17,7 @@ import {
 
 export function Footer() {
   return (
-    <footer className="bg-zamu-green-950 text-emerald-100 border-t border-zamu-gold-600/30 pt-16 pb-12">
+    <footer className="bg-zamu-green-950 text-rose-100 border-t border-zamu-gold-600/30 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* TOP VIP HIGHLIGHT GRID */}
@@ -28,7 +28,7 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-white font-serif font-semibold text-base">Bespoke Custom Tailoring</h4>
-              <p className="text-xs text-emerald-300/80 mt-1">
+              <p className="text-xs text-rose-200/80 mt-1">
                 Custom fits made to your exact measurements, fabric choices, and design sketches.
               </p>
             </div>
@@ -40,7 +40,7 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-white font-serif font-semibold text-base">Countrywide Sacco & Courier</h4>
-              <p className="text-xs text-emerald-300/80 mt-1">
+              <p className="text-xs text-rose-200/80 mt-1">
                 Doorstep dispatch in Nairobi & fast Bus Sacco parcel delivery to all major Kenyan towns.
               </p>
             </div>
@@ -52,7 +52,7 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-white font-serif font-semibold text-base">M-PESA & Card Security</h4>
-              <p className="text-xs text-emerald-300/80 mt-1">
+              <p className="text-xs text-rose-200/80 mt-1">
                 Instant Daraja STK push prompts with automated payment receipts and buyer protection.
               </p>
             </div>
@@ -64,7 +64,7 @@ export function Footer() {
             </div>
             <div>
               <h4 className="text-white font-serif font-semibold text-base">Verified Atelier Quality</h4>
-              <p className="text-xs text-emerald-300/80 mt-1">
+              <p className="text-xs text-rose-200/80 mt-1">
                 Premium Italian velvets, Duchess silks, and pure wools finished by master tailors.
               </p>
             </div>
@@ -96,7 +96,7 @@ export function Footer() {
               </div>
             </Link>
             
-            <p className="text-sm text-emerald-200/80 leading-relaxed max-w-sm">
+            <p className="text-sm text-rose-200/80 leading-relaxed max-w-sm">
               Zamu Wear is Kenya&apos;s premier destination for bespoke tailoring and luxury ready-to-wear couture. We fuse regal African royalty with sharp contemporary silhouettes for women and men who lead.
             </p>
 
@@ -117,7 +117,7 @@ export function Footer() {
             <h5 className="font-serif text-white text-sm font-semibold tracking-wider uppercase mb-4 text-zamu-gold-300">
               Collections
             </h5>
-            <ul className="space-y-2.5 text-xs text-emerald-200/80">
+            <ul className="space-y-2.5 text-xs text-rose-200/80">
               <li>
                 <Link href="/shop?gender=women" className="hover:text-zamu-gold-400 transition-colors">
                   Women&apos;s Evening Gowns & Suits
@@ -151,7 +151,7 @@ export function Footer() {
             <h5 className="font-serif text-white text-sm font-semibold tracking-wider uppercase mb-4 text-zamu-gold-300">
               Bespoke Services
             </h5>
-            <ul className="space-y-2.5 text-xs text-emerald-200/80">
+            <ul className="space-y-2.5 text-xs text-rose-200/80">
               <li>
                 <Link href="/custom-tailoring" className="hover:text-zamu-gold-400 transition-colors flex items-center gap-1 text-zamu-gold-400 font-medium">
                   <Scissors className="w-3 h-3" />
@@ -186,7 +186,7 @@ export function Footer() {
             <h5 className="font-serif text-white text-sm font-semibold tracking-wider uppercase mb-4 text-zamu-gold-300">
               Atelier & Logistics
             </h5>
-            <ul className="space-y-3 text-xs text-emerald-200/80">
+            <ul className="space-y-3 text-xs text-rose-200/80">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-zamu-gold-400 shrink-0 mt-0.5" />
                 <span>Zamu Couture Atelier, Westlands & Kilimani, Nairobi, Kenya</span>
@@ -209,18 +209,18 @@ export function Footer() {
         </div>
 
         {/* BOTTOM COPYRIGHT & PAYMENT METHODS */}
-        <div className="pt-8 mt-8 border-t border-zamu-gold-900/60 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-emerald-400/60">
+        <div className="pt-8 mt-8 border-t border-zamu-gold-900/60 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-rose-300/60">
           <div>
             © {new Date().getFullYear()} ZAMU WEAR. All rights reserved. Crafted with precision for African & global royalty.
           </div>
 
           {/* Logistics & Payment badges */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[11px] text-emerald-300/80">Secure Payments & Shipping:</span>
-            <span className="bg-emerald-900/80 text-emerald-200 border border-emerald-700/50 px-2 py-0.5 rounded text-[10px] font-bold">
+            <span className="text-[11px] text-rose-200/80">Secure Payments & Shipping:</span>
+            <span className="bg-rose-900/80 text-rose-200 border border-rose-700/50 px-2 py-0.5 rounded text-[10px] font-bold">
               M-PESA (Daraja STK)
             </span>
-            <span className="bg-emerald-900/80 text-emerald-200 border border-emerald-700/50 px-2 py-0.5 rounded text-[10px] font-bold">
+            <span className="bg-rose-900/80 text-rose-200 border border-rose-700/50 px-2 py-0.5 rounded text-[10px] font-bold">
               VISA / Mastercard
             </span>
             <span className="bg-zamu-gold-900/80 text-zamu-gold-300 border border-zamu-gold-700/50 px-2 py-0.5 rounded text-[10px] font-bold">

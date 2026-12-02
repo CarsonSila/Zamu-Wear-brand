@@ -36,12 +36,12 @@ const GARMENT_STYLES = [
 ];
 
 const FABRIC_OPTIONS = [
-  { id: 'italian-velvet', name: 'Heavy Italian Cotton Velvet', tag: 'Luxury Gala & Black Tie', colorHex: '#06231B' },
+  { id: 'italian-velvet', name: 'Heavy Italian Cotton Velvet', tag: 'Luxury Gala & Black Tie', colorHex: '#2D0A0A' },
   { id: 'duchess-satin', name: 'Pure Duchess Silk Satin', tag: 'Fluid Drape & High Gloss', colorHex: '#D4AF37' },
   { id: 'merino-wool', name: 'Super 150s Pure Merino Wool', tag: 'Executive Tailoring', colorHex: '#121212' },
   { id: 'irish-linen', name: '100% Breathable Irish Linen', tag: 'Summer & Safari Weddings', colorHex: '#C5A059' },
   { id: 'african-brocade', name: 'Metallic Jacquard & Ankara Brocade', tag: 'Regal Ceremonial Wear', colorHex: '#8C6D14' },
-  { id: 'custom-fabric', name: 'Client Provided Fabric / Special Sourcing', tag: 'Atelier Sourcing on Demand', colorHex: '#104E3D' },
+  { id: 'custom-fabric', name: 'Client Provided Fabric / Special Sourcing', tag: 'Atelier Sourcing on Demand', colorHex: '#6B1818' },
 ];
 
 function TailoringStudioContent() {
@@ -58,7 +58,7 @@ function TailoringStudioContent() {
   const [gender, setGender] = useState<GarmentGender>('women');
   const [selectedGarment, setSelectedGarment] = useState(prefilledGarment || GARMENT_STYLES[0].name);
   const [selectedFabric, setSelectedFabric] = useState(FABRIC_OPTIONS[0].name);
-  const [colorPreference, setColorPreference] = useState('Royal Emerald Green & Gold');
+  const [colorPreference, setColorPreference] = useState('Deep Maroon & Gold');
   const [occasionDate, setOccasionDate] = useState('');
   const [budgetEstimate, setBudgetEstimate] = useState('Ksh 35,000 - 50,000');
   const [notes, setNotes] = useState(prefilledGarment ? `Interested in bespoke tailored version of: ${prefilledGarment}` : '');
@@ -141,7 +141,7 @@ function TailoringStudioContent() {
         particleCount: 120,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ['#D4AF37', '#06231B', '#E5C068', '#FFFFFF'],
+        colors: ['#D4AF37', '#2D0A0A', '#E5C068', '#FFFFFF'],
       });
     } catch (err) {
       console.error('Failed to submit bespoke request', err);
@@ -165,26 +165,26 @@ function TailoringStudioContent() {
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
             Your Custom Design is in Master Hands
           </h2>
-          <p className="text-xs sm:text-sm text-emerald-200/80 max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-rose-200/80 max-w-md mx-auto">
             Thank you, <strong className="text-white">{customerName}</strong>. Our head master tailor is reviewing your design specifications and measurements.
           </p>
         </div>
 
         <div className="bg-zamu-green-950 p-6 rounded-3xl border border-zamu-gold-500/40 text-left space-y-3 shadow-luxury">
           <div className="flex justify-between items-center text-xs pb-3 border-b border-zamu-gold-800/40">
-            <span className="text-emerald-300">Bespoke Reference Number:</span>
+            <span className="text-rose-200">Bespoke Reference Number:</span>
             <span className="font-mono font-bold text-zamu-gold-400 text-sm">{submittedCode}</span>
           </div>
           <div className="flex justify-between items-center text-xs">
-            <span className="text-emerald-300">Garment Style:</span>
+            <span className="text-rose-200">Garment Style:</span>
             <span className="text-white font-medium">{selectedGarment}</span>
           </div>
           <div className="flex justify-between items-center text-xs">
-            <span className="text-emerald-300">Fabric & Color:</span>
+            <span className="text-rose-200">Fabric & Color:</span>
             <span className="text-white font-medium">{selectedFabric} ({colorPreference})</span>
           </div>
           <div className="flex justify-between items-center text-xs">
-            <span className="text-emerald-300">Fitting Preference:</span>
+            <span className="text-rose-200">Fitting Preference:</span>
             <span className="text-zamu-gold-300 font-medium">
               {measurements.studio_fitting ? 'Private In-Person Studio Fitting (Nairobi)' : 'Made to Submitted Measurements'}
             </span>
@@ -200,7 +200,7 @@ function TailoringStudioContent() {
           </Link>
           <Link
             href="/shop"
-            className="w-full sm:w-auto px-6 py-3.5 bg-zamu-green-900 border border-zamu-gold-800/40 text-xs font-semibold rounded-xl text-emerald-200 hover:text-white"
+            className="w-full sm:w-auto px-6 py-3.5 bg-zamu-green-900 border border-zamu-gold-800/40 text-xs font-semibold rounded-xl text-rose-200 hover:text-white"
           >
             Back to Storefront
           </Link>
@@ -221,7 +221,7 @@ function TailoringStudioContent() {
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
           Request Your Custom Bespoke Design
         </h1>
-        <p className="text-xs sm:text-sm text-emerald-200/80 max-w-xl mx-auto">
+        <p className="text-xs sm:text-sm text-rose-200/80 max-w-xl mx-auto">
           Have an outfit tailored to your unique measurements, fabric preferences, or dream sketches. Hand-cut and sewn with precision at our Nairobi atelier.
         </p>
       </div>
@@ -231,7 +231,7 @@ function TailoringStudioContent() {
         <button
           onClick={() => setStep(1)}
           className={`py-2 px-3 rounded-xl font-semibold flex items-center justify-center gap-1.5 transition-all ${
-            step === 1 ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-emerald-300 hover:text-white'
+            step === 1 ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-rose-200 hover:text-white'
           }`}
         >
           <span>1. Style</span>
@@ -239,7 +239,7 @@ function TailoringStudioContent() {
         <button
           onClick={() => setStep(2)}
           className={`py-2 px-3 rounded-xl font-semibold flex items-center justify-center gap-1.5 transition-all ${
-            step === 2 ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-emerald-300 hover:text-white'
+            step === 2 ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-rose-200 hover:text-white'
           }`}
         >
           <span>2. Fabric</span>
@@ -247,7 +247,7 @@ function TailoringStudioContent() {
         <button
           onClick={() => setStep(3)}
           className={`py-2 px-3 rounded-xl font-semibold flex items-center justify-center gap-1.5 transition-all ${
-            step === 3 ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-emerald-300 hover:text-white'
+            step === 3 ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-rose-200 hover:text-white'
           }`}
         >
           <span>3. Fit</span>
@@ -255,7 +255,7 @@ function TailoringStudioContent() {
         <button
           onClick={() => setStep(4)}
           className={`py-2 px-3 rounded-xl font-semibold flex items-center justify-center gap-1.5 transition-all ${
-            step === 4 ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-emerald-300 hover:text-white'
+            step === 4 ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-rose-200 hover:text-white'
           }`}
         >
           <span>4. Vision</span>
@@ -272,7 +272,7 @@ function TailoringStudioContent() {
             <h3 className="font-serif text-2xl font-bold text-white">
               Choose Garment Type & Gender
             </h3>
-            <p className="text-xs text-emerald-300/70 mt-1">
+            <p className="text-xs text-rose-200/70 mt-1">
               Select the base silhouette you want our master atelier to tailor for you.
             </p>
           </div>
@@ -285,7 +285,7 @@ function TailoringStudioContent() {
                 type="button"
                 onClick={() => setGender(g)}
                 className={`flex-1 py-2 text-xs font-bold uppercase rounded-xl transition-all ${
-                  gender === g ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-emerald-300 hover:text-white'
+                  gender === g ? 'bg-gold-gradient text-zamu-green-950 shadow-sm' : 'text-rose-200 hover:text-white'
                 }`}
               >
                 {g}
@@ -310,7 +310,7 @@ function TailoringStudioContent() {
                 <h4 className="font-serif text-base font-bold text-white group-hover:text-zamu-gold-300 transition-colors">
                   {style.name}
                 </h4>
-                <p className="text-xs text-emerald-300/70 leading-relaxed">
+                <p className="text-xs text-rose-200/70 leading-relaxed">
                   {style.desc}
                 </p>
                 {selectedGarment === style.name && (
@@ -345,7 +345,7 @@ function TailoringStudioContent() {
             <h3 className="font-serif text-2xl font-bold text-white">
               Select Fabric & Color Tones
             </h3>
-            <p className="text-xs text-emerald-300/70 mt-1">
+            <p className="text-xs text-rose-200/70 mt-1">
               We source only luxury natural fibers and premium brocades.
             </p>
           </div>
@@ -385,14 +385,14 @@ function TailoringStudioContent() {
 
           {/* Color Preference Description */}
           <div className="pt-2">
-            <label className="block text-xs text-emerald-200 font-semibold mb-2">
+            <label className="block text-xs text-rose-200 font-semibold mb-2">
               Specific Color Palette / Pattern Request:
             </label>
             <input
               type="text"
               value={colorPreference}
               onChange={(e) => setColorPreference(e.target.value)}
-              placeholder="e.g. Royal Emerald Green with Gold Satin Peak Lapel, or Wine Red Brocade"
+              placeholder="e.g. Deep Maroon with Gold Satin Peak Lapel, or Burgundy Velvet with Champagne Lining"
               className="w-full bg-zamu-green-900 text-white text-xs px-4 py-3 rounded-xl border border-zamu-gold-800/40 focus:outline-none focus:ring-1 focus:ring-zamu-gold-400"
             />
           </div>
@@ -401,7 +401,7 @@ function TailoringStudioContent() {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="px-6 py-3 bg-zamu-green-900 text-emerald-200 text-xs font-semibold rounded-xl hover:text-white flex items-center gap-2"
+              className="px-6 py-3 bg-zamu-green-900 text-rose-200 text-xs font-semibold rounded-xl hover:text-white flex items-center gap-2"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -428,7 +428,7 @@ function TailoringStudioContent() {
             <h3 className="font-serif text-2xl font-bold text-white">
               Body Measurements & Fitting Style
             </h3>
-            <p className="text-xs text-emerald-300/70 mt-1">
+            <p className="text-xs text-rose-200/70 mt-1">
               Provide your measurements in inches or request a master fitting session at our Nairobi studio.
             </p>
           </div>
@@ -446,7 +446,7 @@ function TailoringStudioContent() {
                 />
                 <span>I would like an In-Person Fitting at Zamu Wear Studio (Nairobi)</span>
               </label>
-              <p className="text-xs text-emerald-300/70">
+              <p className="text-xs text-rose-200/70">
                 Our master tailor will take 28 precise anatomical measurements at our atelier or visit your residence in Nairobi.
               </p>
             </div>
@@ -461,7 +461,7 @@ function TailoringStudioContent() {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               <div>
-                <label className="block text-emerald-200 mb-1">Chest / Bust (&quot;)</label>
+                <label className="block text-rose-200 mb-1">Chest / Bust (&quot;)</label>
                 <input
                   type="number"
                   value={measurements.chest || ''}
@@ -472,7 +472,7 @@ function TailoringStudioContent() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1">Waist (&quot;)</label>
+                <label className="block text-rose-200 mb-1">Waist (&quot;)</label>
                 <input
                   type="number"
                   value={measurements.waist || ''}
@@ -483,7 +483,7 @@ function TailoringStudioContent() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1">Hips (&quot;)</label>
+                <label className="block text-rose-200 mb-1">Hips (&quot;)</label>
                 <input
                   type="number"
                   value={measurements.hips || ''}
@@ -494,7 +494,7 @@ function TailoringStudioContent() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1">Shoulder-to-Shoulder (&quot;)</label>
+                <label className="block text-rose-200 mb-1">Shoulder-to-Shoulder (&quot;)</label>
                 <input
                   type="number"
                   value={measurements.shoulder || ''}
@@ -505,7 +505,7 @@ function TailoringStudioContent() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1">Sleeve Length (&quot;)</label>
+                <label className="block text-rose-200 mb-1">Sleeve Length (&quot;)</label>
                 <input
                   type="number"
                   value={measurements.sleeve_length || ''}
@@ -516,7 +516,7 @@ function TailoringStudioContent() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1">Trouser / Inseam (&quot;)</label>
+                <label className="block text-rose-200 mb-1">Trouser / Inseam (&quot;)</label>
                 <input
                   type="number"
                   value={measurements.trouser_length || ''}
@@ -527,7 +527,7 @@ function TailoringStudioContent() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1">Dress / Gown Length (&quot;)</label>
+                <label className="block text-rose-200 mb-1">Dress / Gown Length (&quot;)</label>
                 <input
                   type="number"
                   value={measurements.dress_length || ''}
@@ -538,7 +538,7 @@ function TailoringStudioContent() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1">Total Height (cm)</label>
+                <label className="block text-rose-200 mb-1">Total Height (cm)</label>
                 <input
                   type="number"
                   value={measurements.height_cm || ''}
@@ -554,7 +554,7 @@ function TailoringStudioContent() {
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="px-6 py-3 bg-zamu-green-900 text-emerald-200 text-xs font-semibold rounded-xl hover:text-white flex items-center gap-2"
+              className="px-6 py-3 bg-zamu-green-900 text-rose-200 text-xs font-semibold rounded-xl hover:text-white flex items-center gap-2"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -581,7 +581,7 @@ function TailoringStudioContent() {
             <h3 className="font-serif text-2xl font-bold text-white">
               Reference Sketches, Occasion & Contact Details
             </h3>
-            <p className="text-xs text-emerald-300/70 mt-1">
+            <p className="text-xs text-rose-200/70 mt-1">
               Attach design photos or sketches so our designers can craft an exact match.
             </p>
           </div>
@@ -609,8 +609,8 @@ function TailoringStudioContent() {
               {/* Upload Trigger Box */}
               <label className="aspect-square rounded-2xl border-2 border-dashed border-zamu-gold-500/40 bg-zamu-green-900/40 flex flex-col items-center justify-center p-3 text-center cursor-pointer hover:bg-zamu-green-900 transition-colors">
                 <Camera className="w-6 h-6 text-zamu-gold-400 mb-1" />
-                <span className="text-[11px] text-emerald-200 font-medium">Upload File</span>
-                <span className="text-[9px] text-emerald-400/60 mt-0.5">JPG, PNG, WEBP</span>
+                <span className="text-[11px] text-rose-200 font-medium">Upload File</span>
+                <span className="text-[9px] text-rose-300/60 mt-0.5">JPG, PNG, WEBP</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -642,7 +642,7 @@ function TailoringStudioContent() {
           {/* OCCASION DATE & BUDGET ESTIMATE */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs text-emerald-200 mb-1">Target Occasion Date</label>
+              <label className="block text-xs text-rose-200 mb-1">Target Occasion Date</label>
               <input
                 type="date"
                 value={occasionDate}
@@ -652,7 +652,7 @@ function TailoringStudioContent() {
             </div>
 
             <div>
-              <label className="block text-xs text-emerald-200 mb-1">Budget Range Estimate</label>
+              <label className="block text-xs text-rose-200 mb-1">Budget Range Estimate</label>
               <select
                 value={budgetEstimate}
                 onChange={(e) => setBudgetEstimate(e.target.value)}
@@ -668,7 +668,7 @@ function TailoringStudioContent() {
 
           {/* NOTES */}
           <div>
-            <label className="block text-xs text-emerald-200 mb-1">Special Design Notes & Custom Requests</label>
+            <label className="block text-xs text-rose-200 mb-1">Special Design Notes & Custom Requests</label>
             <textarea
               rows={3}
               placeholder="e.g. Please add inner monogram embroidery 'C.S', extra satin lapel sheen, detachable train..."
@@ -686,7 +686,7 @@ function TailoringStudioContent() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs text-emerald-200 mb-1">Full Name *</label>
+                <label className="block text-xs text-rose-200 mb-1">Full Name *</label>
                 <input
                   type="text"
                   required
@@ -698,7 +698,7 @@ function TailoringStudioContent() {
               </div>
 
               <div>
-                <label className="block text-xs text-emerald-200 mb-1">WhatsApp Phone Number *</label>
+                <label className="block text-xs text-rose-200 mb-1">WhatsApp Phone Number *</label>
                 <input
                   type="tel"
                   required
@@ -710,7 +710,7 @@ function TailoringStudioContent() {
               </div>
 
               <div>
-                <label className="block text-xs text-emerald-200 mb-1">Email Address *</label>
+                <label className="block text-xs text-rose-200 mb-1">Email Address *</label>
                 <input
                   type="email"
                   required
@@ -727,7 +727,7 @@ function TailoringStudioContent() {
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="px-6 py-3 bg-zamu-green-900 text-emerald-200 text-xs font-semibold rounded-xl hover:text-white flex items-center gap-2"
+              className="px-6 py-3 bg-zamu-green-900 text-rose-200 text-xs font-semibold rounded-xl hover:text-white flex items-center gap-2"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>

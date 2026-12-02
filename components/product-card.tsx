@@ -15,7 +15,7 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   const { addToCart, toggleWishlist, isInWishlist, currency } = useZamuStore();
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || 'M');
-  const [selectedColor, setSelectedColor] = useState(product.colors[0] || { name: 'Standard', hex: '#06231B' });
+  const [selectedColor, setSelectedColor] = useState(product.colors[0] || { name: 'Standard', hex: '#2D0A0A' });
   const [addedAnimation, setAddedAnimation] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -71,7 +71,7 @@ export function ProductCard({ product }: ProductCardProps) {
               <span>Only {product.stock_count} Left</span>
             </span>
           ) : (
-            <span className="bg-emerald-950/90 text-emerald-300 border border-emerald-500/50 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-md">
+            <span className="bg-rose-950/90 text-rose-200 border border-rose-500/50 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-md">
               In Stock
             </span>
           )}
@@ -127,7 +127,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="flex items-center justify-between text-[11px] text-zamu-gold-400/90 uppercase tracking-widest mb-1 font-medium">
             <span>{product.gender}&apos;s {product.category}</span>
             {product.materials && (
-              <span className="text-emerald-300/60 truncate max-w-[120px] text-[10px]">
+              <span className="text-rose-200/60 truncate max-w-[120px] text-[10px]">
                 {product.materials.split(',')[0]}
               </span>
             )}
@@ -146,7 +146,7 @@ export function ProductCard({ product }: ProductCardProps) {
               {formatPrice(product.price, currency)}
             </span>
             {product.original_price && product.original_price > product.price && (
-              <span className="text-xs text-emerald-400/50 line-through">
+              <span className="text-xs text-rose-300/50 line-through">
                 {formatPrice(product.original_price, currency)}
               </span>
             )}
@@ -158,7 +158,7 @@ export function ProductCard({ product }: ProductCardProps) {
           
           {/* Colors */}
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] text-emerald-400/70 uppercase tracking-wider">Color:</span>
+            <span className="text-[10px] text-rose-300/70 uppercase tracking-wider">Color:</span>
             <div className="flex items-center gap-1">
               {product.colors.map((c) => (
                 <button
@@ -179,7 +179,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
           {/* Sizes */}
           <div className="flex items-center gap-1 flex-wrap">
-            <span className="text-[10px] text-emerald-400/70 uppercase tracking-wider mr-1">Size:</span>
+            <span className="text-[10px] text-rose-300/70 uppercase tracking-wider mr-1">Size:</span>
             {product.sizes.slice(0, 5).map((s) => (
               <button
                 key={s}
@@ -188,7 +188,7 @@ export function ProductCard({ product }: ProductCardProps) {
                   'text-[10px] px-2 py-0.5 rounded transition-all font-medium',
                   selectedSize === s
                     ? 'bg-zamu-gold-500 text-zamu-green-950 font-bold shadow-sm'
-                    : 'bg-zamu-green-950 text-emerald-200 hover:bg-zamu-green-800 border border-zamu-gold-800/30'
+                    : 'bg-zamu-green-950 text-rose-200 hover:bg-zamu-green-800 border border-zamu-gold-800/30'
                 )}
               >
                 {s}
@@ -213,7 +213,7 @@ export function ProductCard({ product }: ProductCardProps) {
               className={cn(
                 'w-full py-2.5 px-4 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm',
                 addedAnimation
-                  ? 'bg-emerald-600 text-white'
+                  ? 'bg-rose-700 text-white'
                   : 'bg-gold-gradient text-zamu-green-950 hover:brightness-110 active:scale-[0.98]'
               )}
             >

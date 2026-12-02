@@ -75,7 +75,7 @@ export default function CheckoutPage() {
           <ShoppingBag className="w-8 h-8" />
         </div>
         <h2 className="font-serif text-2xl font-bold text-white">Your Shopping Bag is Empty</h2>
-        <p className="text-xs text-emerald-300">
+        <p className="text-xs text-rose-200">
           Add luxury garments to your bag before proceeding to checkout.
         </p>
         <Link
@@ -127,7 +127,7 @@ export default function CheckoutPage() {
         particleCount: 150,
         spread: 90,
         origin: { y: 0.6 },
-        colors: ['#D4AF37', '#06231B', '#E5C068', '#FFFFFF'],
+        colors: ['#D4AF37', '#2D0A0A', '#E5C068', '#FFFFFF'],
       });
     } catch (err) {
       console.error('Failed to create order', err);
@@ -171,7 +171,7 @@ export default function CheckoutPage() {
   if (placedOrderNumber) {
     return (
       <div className="max-w-2xl mx-auto py-16 px-4 text-center space-y-6 animate-scaleUp">
-        <div className="w-20 h-20 rounded-full bg-emerald-900 border border-zamu-gold-500/50 flex items-center justify-center mx-auto text-zamu-gold-400 shadow-gold">
+        <div className="w-20 h-20 rounded-full bg-rose-900 border border-zamu-gold-500/50 flex items-center justify-center mx-auto text-zamu-gold-400 shadow-gold">
           <Check className="w-10 h-10 stroke-[3]" />
         </div>
 
@@ -182,22 +182,22 @@ export default function CheckoutPage() {
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
             Thank You for Shopping Zamu Wear
           </h2>
-          <p className="text-xs sm:text-sm text-emerald-200/80 max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-rose-200/80 max-w-md mx-auto">
             Your order has been recorded. Our packaging team is preparing your luxury garments in our signature keepsake boxes.
           </p>
         </div>
 
         <div className="bg-zamu-green-950 p-6 rounded-3xl border border-zamu-gold-500/40 text-left space-y-3 shadow-luxury">
           <div className="flex justify-between items-center text-xs pb-3 border-b border-zamu-gold-800/40">
-            <span className="text-emerald-300">Order Number:</span>
+            <span className="text-rose-200">Order Number:</span>
             <span className="font-mono font-bold text-zamu-gold-400 text-sm">{placedOrderNumber}</span>
           </div>
           <div className="flex justify-between items-center text-xs">
-            <span className="text-emerald-300">Recipient:</span>
+            <span className="text-rose-200">Recipient:</span>
             <span className="text-white font-medium">{firstName} {lastName} ({phone})</span>
           </div>
           <div className="flex justify-between items-center text-xs">
-            <span className="text-emerald-300">Delivery Method:</span>
+            <span className="text-rose-200">Delivery Method:</span>
             <span className="text-white font-medium">
               {deliveryType === 'sacco'
                 ? `Bus Sacco Parcel (${busSacco} to ${destinationTown})`
@@ -207,7 +207,7 @@ export default function CheckoutPage() {
             </span>
           </div>
           <div className="flex justify-between items-center text-xs pt-2 border-t border-zamu-gold-800/40">
-            <span className="text-emerald-300">Total Paid:</span>
+            <span className="text-rose-200">Total Paid:</span>
             <span className="font-serif font-bold text-zamu-gold-300 text-base">{formatPrice(total, currency)}</span>
           </div>
         </div>
@@ -221,7 +221,7 @@ export default function CheckoutPage() {
           </Link>
           <Link
             href="/shop"
-            className="w-full sm:w-auto px-6 py-3.5 bg-zamu-green-900 border border-zamu-gold-800/40 text-xs font-semibold rounded-xl text-emerald-200 hover:text-white"
+            className="w-full sm:w-auto px-6 py-3.5 bg-zamu-green-900 border border-zamu-gold-800/40 text-xs font-semibold rounded-xl text-rose-200 hover:text-white"
           >
             Continue Shopping
           </Link>
@@ -236,7 +236,7 @@ export default function CheckoutPage() {
       {/* HEADER */}
       <div className="flex items-center justify-between pb-6 border-b border-zamu-gold-800/40">
         <div>
-          <Link href="/shop" className="text-xs text-emerald-400 hover:text-zamu-gold-300 flex items-center gap-1 mb-1">
+          <Link href="/shop" className="text-xs text-rose-300 hover:text-zamu-gold-300 flex items-center gap-1 mb-1">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Shopping</span>
           </Link>
@@ -268,7 +268,7 @@ export default function CheckoutPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block text-emerald-200 mb-1 font-medium">First Name *</label>
+                <label className="block text-rose-200 mb-1 font-medium">First Name *</label>
                 <input
                   type="text"
                   required
@@ -280,7 +280,7 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1 font-medium">Last Name *</label>
+                <label className="block text-rose-200 mb-1 font-medium">Last Name *</label>
                 <input
                   type="text"
                   required
@@ -292,7 +292,7 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1 font-medium">M-PESA / WhatsApp Phone Number *</label>
+                <label className="block text-rose-200 mb-1 font-medium">M-PESA / WhatsApp Phone Number *</label>
                 <input
                   type="tel"
                   required
@@ -304,7 +304,7 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label className="block text-emerald-200 mb-1 font-medium">Email Address (for Receipt) *</label>
+                <label className="block text-rose-200 mb-1 font-medium">Email Address (for Receipt) *</label>
                 <input
                   type="email"
                   required
@@ -341,7 +341,7 @@ export default function CheckoutPage() {
               >
                 <Truck className="w-5 h-5 text-zamu-gold-400" />
                 <h4 className="font-serif text-xs font-bold text-white">Standard Courier</h4>
-                <p className="text-[11px] text-emerald-300/70">Doorstep delivery to home/office</p>
+                <p className="text-[11px] text-rose-200/70">Doorstep delivery to home/office</p>
                 <span className="text-[10px] font-bold text-zamu-gold-300 block">Ksh 400 (Free &gt;50k)</span>
               </button>
 
@@ -357,7 +357,7 @@ export default function CheckoutPage() {
               >
                 <Building className="w-5 h-5 text-zamu-gold-400" />
                 <h4 className="font-serif text-xs font-bold text-white">Bus Sacco Parcel</h4>
-                <p className="text-[11px] text-emerald-300/70">EasyCoach, 2NK, Guardian, etc.</p>
+                <p className="text-[11px] text-rose-200/70">EasyCoach, 2NK, Guardian, etc.</p>
                 <span className="text-[10px] font-bold text-zamu-gold-300 block">Ksh 500 Flat Rate</span>
               </button>
 
@@ -373,8 +373,8 @@ export default function CheckoutPage() {
               >
                 <MapPin className="w-5 h-5 text-zamu-gold-400" />
                 <h4 className="font-serif text-xs font-bold text-white">Studio Pickup</h4>
-                <p className="text-[11px] text-emerald-300/70">Zamu Atelier, Nairobi</p>
-                <span className="text-[10px] font-bold text-emerald-300 block uppercase">Free</span>
+                <p className="text-[11px] text-rose-200/70">Zamu Atelier, Nairobi</p>
+                <span className="text-[10px] font-bold text-rose-200 block uppercase">Free</span>
               </button>
 
             </div>
@@ -384,7 +384,7 @@ export default function CheckoutPage() {
               <div className="pt-2 space-y-3 text-xs animate-fadeIn">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-emerald-200 mb-1 font-medium">City / County *</label>
+                    <label className="block text-rose-200 mb-1 font-medium">City / County *</label>
                     <input
                       type="text"
                       required
@@ -396,7 +396,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div>
-                    <label className="block text-emerald-200 mb-1 font-medium">Street Address & Apartment / House No. *</label>
+                    <label className="block text-rose-200 mb-1 font-medium">Street Address & Apartment / House No. *</label>
                     <input
                       type="text"
                       required
@@ -414,7 +414,7 @@ export default function CheckoutPage() {
               <div className="pt-2 space-y-3 text-xs animate-fadeIn bg-zamu-green-900/40 p-4 rounded-2xl border border-zamu-gold-800/30">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-emerald-200 mb-1 font-medium">Select Bus Sacco *</label>
+                    <label className="block text-rose-200 mb-1 font-medium">Select Bus Sacco *</label>
                     <select
                       value={busSacco}
                       onChange={(e) => setBusSacco(e.target.value)}
@@ -427,7 +427,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div>
-                    <label className="block text-emerald-200 mb-1 font-medium">Destination Town & Stage *</label>
+                    <label className="block text-rose-200 mb-1 font-medium">Destination Town & Stage *</label>
                     <input
                       type="text"
                       required
@@ -439,7 +439,7 @@ export default function CheckoutPage() {
                   </div>
 
                   <div>
-                    <label className="block text-emerald-200 mb-1 font-medium">Recipient National ID No. *</label>
+                    <label className="block text-rose-200 mb-1 font-medium">Recipient National ID No. *</label>
                     <input
                       type="text"
                       required
@@ -457,7 +457,7 @@ export default function CheckoutPage() {
             )}
 
             {deliveryType === 'pickup' && (
-              <div className="pt-2 text-xs text-emerald-200/90 bg-zamu-green-900/40 p-4 rounded-2xl border border-zamu-gold-800/30 animate-fadeIn">
+              <div className="pt-2 text-xs text-rose-200/90 bg-zamu-green-900/40 p-4 rounded-2xl border border-zamu-gold-800/30 animate-fadeIn">
                 <strong className="text-zamu-gold-300 block mb-1">Zamu Wear Atelier Collection:</strong>
                 <span>Open Mon–Sat 8:30 AM to 7:00 PM. We will notify you by WhatsApp as soon as your garment is steamed and boxed for pickup.</span>
               </div>
@@ -494,7 +494,7 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 <h4 className="font-serif text-xs font-bold text-white">Lipa na M-PESA STK</h4>
-                <p className="text-[11px] text-emerald-300/70">Instant prompt on your phone</p>
+                <p className="text-[11px] text-rose-200/70">Instant prompt on your phone</p>
               </button>
 
               {/* Visa / Mastercard */}
@@ -509,7 +509,7 @@ export default function CheckoutPage() {
               >
                 <CreditCard className="w-6 h-6 text-zamu-gold-400" />
                 <h4 className="font-serif text-xs font-bold text-white">Credit / Debit Card</h4>
-                <p className="text-[11px] text-emerald-300/70">Visa, Mastercard, Amex</p>
+                <p className="text-[11px] text-rose-200/70">Visa, Mastercard, Amex</p>
               </button>
 
             </div>
@@ -518,7 +518,7 @@ export default function CheckoutPage() {
             {paymentMethod === 'card' && (
               <div className="pt-2 space-y-3 text-xs bg-zamu-green-900/40 p-4 rounded-2xl border border-zamu-gold-800/30 animate-fadeIn">
                 <div>
-                  <label className="block text-emerald-200 mb-1">Card Number</label>
+                  <label className="block text-rose-200 mb-1">Card Number</label>
                   <input
                     type="text"
                     required
@@ -530,7 +530,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-emerald-200 mb-1">Expiry (MM/YY)</label>
+                    <label className="block text-rose-200 mb-1">Expiry (MM/YY)</label>
                     <input
                       type="text"
                       required
@@ -541,7 +541,7 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-emerald-200 mb-1">CVV</label>
+                    <label className="block text-rose-200 mb-1">CVV</label>
                     <input
                       type="password"
                       required
@@ -577,10 +577,10 @@ export default function CheckoutPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="font-serif font-bold text-white truncate">{item.name}</h4>
-                    <p className="text-[11px] text-emerald-300">
+                    <p className="text-[11px] text-rose-200">
                       Size: <strong className="text-zamu-gold-300">{item.size}</strong> | Color: {item.color.name}
                     </p>
-                    <p className="text-[11px] text-emerald-400/80">Qty: {item.quantity}</p>
+                    <p className="text-[11px] text-rose-300/80">Qty: {item.quantity}</p>
                   </div>
                   <span className="font-bold text-zamu-gold-400 shrink-0">
                     {formatPrice(item.price * item.quantity, currency)}
@@ -590,7 +590,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Calculations */}
-            <div className="space-y-2 text-xs text-emerald-200 pt-2">
+            <div className="space-y-2 text-xs text-rose-200 pt-2">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span className="font-semibold text-white">{formatPrice(subtotal, currency)}</span>
@@ -599,7 +599,7 @@ export default function CheckoutPage() {
                 <span>Delivery Fee ({deliveryType})</span>
                 <span>
                   {deliveryFee === 0 ? (
-                    <span className="text-emerald-300 font-bold uppercase">Free</span>
+                    <span className="text-rose-200 font-bold uppercase">Free</span>
                   ) : (
                     formatPrice(deliveryFee, currency)
                   )}
@@ -632,7 +632,7 @@ export default function CheckoutPage() {
               )}
             </button>
 
-            <div className="flex items-center justify-center gap-2 text-[11px] text-emerald-400/80 pt-1">
+            <div className="flex items-center justify-center gap-2 text-[11px] text-rose-300/80 pt-1">
               <ShieldCheck className="w-3.5 h-3.5 text-zamu-gold-400" />
               <span>Instant order confirmation & tracking link generated</span>
             </div>
