@@ -3,41 +3,20 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  ArrowRight, 
-  Scissors, 
-  Sparkles, 
-  ShieldCheck, 
-  Truck, 
-  Star, 
-  CheckCircle2, 
-  Crown,
-  Ruler,
-  Layers,
-  ChevronRight,
-  MessageSquare
-} from 'lucide-react';
+import { ArrowRight, Scissors } from 'lucide-react';
 import { ProductCard } from '@/components/product-card';
-import { Product, Review } from '@/lib/types';
+import { Product } from '@/lib/types';
 import { dataService } from '@/lib/supabaseClient';
-import { formatPrice } from '@/lib/utils';
-import { useZamuStore } from '@/lib/store';
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
-  const { currency } = useZamuStore();
 
   useEffect(() => {
     async function loadData() {
       try {
-        const [prodList, revList] = await Promise.all([
-          dataService.getProducts(),
-          dataService.getReviews(),
-        ]);
+        const prodList = await dataService.getProducts();
         setProducts(prodList);
-        setReviews(revList.slice(0, 3));
       } catch (e) {
         console.error('Failed to load homepage data', e);
       } finally {
@@ -54,231 +33,62 @@ export default function HomePage() {
   const featuredProducts = products.filter((p) => p.is_featured || p.is_bestseller).slice(0, 4);
 
   return (
-    <div className="space-y-20 pb-20">
+    <div className="space-y-16 pb-20">
       
-      {/* 1. HERO SECTION */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden border-b border-zamu-gold-600/30">
-        
-        {/* Background Image & Maroon Gradient Overlay */}
+      {/* 1. CLEAN HERO SECTION */}
+      <section className="relative min-h-[68vh] flex items-center justify-center overflow-hidden border-b border-zamu-gold-600/20">
         <div className="absolute inset-0 z-0">
           <Image
             src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1920&auto=format&fit=crop"
-            alt="Zamu Wear Haute Couture"
+            alt="Zamu Wear Couture"
             fill
             priority
-            className="object-cover object-center opacity-30 scale-105 transition-transform duration-10000"
+            className="object-cover object-center opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1A0505] via-[#2D0A0A]/80 to-[#1A0505]/90" />
-          <div className="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A0505] via-[#2D0A0A]/75 to-[#1A0505]/85" />
         </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
-          
-          {/* Official Emblem Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zamu-green-900/90 border border-zamu-gold-500/50 shadow-gold mb-8 animate-fadeIn">
-            <Crown className="w-4 h-4 text-zamu-gold-400" />
-            <span className="text-xs uppercase tracking-[0.25em] text-zamu-gold-300 font-semibold">
-              The Sovereign Collection & Bespoke Atelier
-            </span>
-          </div>
-
-          {/* Main Title */}
-          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-tight sm:leading-tight">
-            Crafted for <span className="text-transparent bg-clip-text bg-gold-gradient italic">Royalty</span>.<br />
-            Tailored for Distinction.
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+          <h1 className="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-white leading-tight">
+            Crafted for <span className="text-transparent bg-clip-text bg-gold-gradient italic">Royalty</span>.
           </h1>
 
-          <p className="mt-6 text-sm sm:text-lg text-rose-200/90 max-w-2xl mx-auto font-light leading-relaxed">
-            Welcome to <strong className="text-zamu-gold-300 font-serif">Zamu Wear</strong>. Where world-class bespoke tailoring meets regal African haute couture for women and men. Hand-tailored in Nairobi with expedited delivery countrywide.
+          <p className="mt-4 text-sm sm:text-base text-rose-200/85 max-w-xl mx-auto font-light">
+            Ready-to-wear luxury and bespoke custom tailoring for women and men in Nairobi.
           </p>
 
-          {/* Action CTAs */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/shop"
-              className="w-full sm:w-auto px-8 py-4 bg-gold-gradient text-zamu-green-950 font-bold text-xs sm:text-sm uppercase tracking-widest rounded-xl shadow-gold-lg hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3"
+              className="w-full sm:w-auto px-8 py-3.5 bg-gold-gradient text-zamu-green-950 font-bold text-xs uppercase tracking-widest rounded-full hover:brightness-110 transition-all flex items-center justify-center gap-2"
             >
-              <span>Explore Ready-to-Wear</span>
-              <ArrowRight className="w-4 h-4 text-zamu-green-950" />
+              <span>Shop Collection</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
 
             <Link
               href="/custom-tailoring"
-              className="w-full sm:w-auto px-8 py-4 bg-zamu-green-900/80 border border-zamu-gold-500/50 text-zamu-gold-300 hover:bg-zamu-green-800 text-xs sm:text-sm uppercase tracking-widest rounded-xl transition-all flex items-center justify-center gap-2.5 hover:border-zamu-gold-400 shadow-sm"
+              className="w-full sm:w-auto px-8 py-3.5 border border-zamu-gold-500/50 text-zamu-gold-300 hover:bg-zamu-green-900/60 text-xs uppercase tracking-widest rounded-full transition-all flex items-center justify-center gap-2"
             >
-              <Scissors className="w-4 h-4 text-zamu-gold-400" />
-              <span>Request Custom Tailoring</span>
+              <Scissors className="w-4 h-4" />
+              <span>Custom Tailoring</span>
             </Link>
           </div>
-
-          {/* Trust Highlights */}
-          <div className="mt-14 pt-10 border-t border-zamu-gold-800/30 grid grid-cols-2 md:grid-cols-4 gap-6 text-left max-w-4xl mx-auto">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-zamu-green-900/60 border border-zamu-gold-500/30 text-zamu-gold-400">
-                <Crown className="w-4 h-4" />
-              </div>
-              <div className="text-xs">
-                <p className="font-bold text-white">100% Bespoke</p>
-                <p className="text-rose-200/70">Master Atelier Cut</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-zamu-green-900/60 border border-zamu-gold-500/30 text-zamu-gold-400">
-                <Truck className="w-4 h-4" />
-              </div>
-              <div className="text-xs">
-                <p className="font-bold text-white">Sacco & Courier</p>
-                <p className="text-rose-200/70">Nationwide Shipping</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-zamu-green-900/60 border border-zamu-gold-500/30 text-zamu-gold-400">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <div className="text-xs">
-                <p className="font-bold text-white">M-PESA STK Push</p>
-                <p className="text-rose-200/70">Instant Phone Prompt</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-zamu-green-900/60 border border-zamu-gold-500/30 text-zamu-gold-400">
-                <Star className="w-4 h-4 fill-zamu-gold-400" />
-              </div>
-              <div className="text-xs">
-                <p className="font-bold text-white">4.9/5 Rating</p>
-                <p className="text-rose-200/70">Verified Client Reviews</p>
-              </div>
-            </div>
-          </div>
-
         </div>
       </section>
 
-      {/* 2. CURATED COLLECTIONS GRID (WOMEN, MEN, BESPOKE) */}
+      {/* 2. FEATURED COLLECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs uppercase tracking-[0.25em] text-zamu-gold-400 font-semibold block mb-2">
-            Curated Lines
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-            Designed for Modern Elegance
+        <div className="flex items-end justify-between gap-4 mb-8">
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+            Featured Pieces
           </h2>
-          <p className="text-xs sm:text-sm text-rose-200/70 mt-2">
-            Explore ready-to-wear silhouettes or request tailor-made couture personalized to your measurements.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
-          {/* Women's Collection Card */}
-          <Link
-            href="/shop?gender=women"
-            className="group relative h-96 rounded-3xl overflow-hidden border border-zamu-gold-800/40 hover:border-zamu-gold-500/60 transition-all duration-500 shadow-luxury"
-          >
-            <Image
-              src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1000&auto=format&fit=crop"
-              alt="Women's Haute Couture"
-              fill
-              className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-zamu-green-950 via-zamu-green-950/40 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6">
-              <span className="text-[10px] tracking-widest uppercase text-zamu-gold-400 font-semibold bg-zamu-green-950/80 px-2.5 py-1 rounded-full border border-zamu-gold-500/30">
-                Haute Couture
-              </span>
-              <h3 className="font-serif text-2xl font-bold text-white mt-2 group-hover:text-zamu-gold-300 transition-colors">
-                Women&apos;s Collection
-              </h3>
-              <p className="text-xs text-rose-200/80 mt-1 line-clamp-2">
-                Corseted mermaid gowns, silk satin draped dresses & double-breasted power blazers.
-              </p>
-              <div className="mt-4 flex items-center text-xs text-zamu-gold-400 font-semibold gap-1 group-hover:translate-x-1 transition-transform">
-                <span>Shop Women</span>
-                <ChevronRight className="w-4 h-4" />
-              </div>
-            </div>
-          </Link>
-
-          {/* Men's Collection Card */}
-          <Link
-            href="/shop?gender=men"
-            className="group relative h-96 rounded-3xl overflow-hidden border border-zamu-gold-800/40 hover:border-zamu-gold-500/60 transition-all duration-500 shadow-luxury"
-          >
-            <Image
-              src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1000&auto=format&fit=crop"
-              alt="Men's Tailored Suits"
-              fill
-              className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-zamu-green-950 via-zamu-green-950/40 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6">
-              <span className="text-[10px] tracking-widest uppercase text-zamu-gold-400 font-semibold bg-zamu-green-950/80 px-2.5 py-1 rounded-full border border-zamu-gold-500/30">
-                Sartorial Excellence
-              </span>
-              <h3 className="font-serif text-2xl font-bold text-white mt-2 group-hover:text-zamu-gold-300 transition-colors">
-                Men&apos;s Collection
-              </h3>
-              <p className="text-xs text-rose-200/80 mt-1 line-clamp-2">
-                Italian velvet tuxedos, 3-piece safari linen suits & imperial embroidered Agbada.
-              </p>
-              <div className="mt-4 flex items-center text-xs text-zamu-gold-400 font-semibold gap-1 group-hover:translate-x-1 transition-transform">
-                <span>Shop Men</span>
-                <ChevronRight className="w-4 h-4" />
-              </div>
-            </div>
-          </Link>
-
-          {/* Custom Bespoke Tailoring Card */}
-          <Link
-            href="/custom-tailoring"
-            className="group relative h-96 rounded-3xl overflow-hidden border border-zamu-gold-500/60 transition-all duration-500 shadow-gold bg-gradient-to-br from-zamu-green-900 to-zamu-green-950 p-6 flex flex-col justify-between"
-          >
-            <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-zamu-gold-500/20 border border-zamu-gold-500/50 flex items-center justify-center text-zamu-gold-400">
-                <Scissors className="w-6 h-6" />
-              </div>
-              <span className="inline-block text-[10px] tracking-widest uppercase text-zamu-gold-300 font-bold bg-zamu-gold-500/20 px-3 py-1 rounded-full border border-zamu-gold-500/40">
-                Signature Service
-              </span>
-              <h3 className="font-serif text-2xl font-bold text-white">
-                Request Custom Tailoring
-              </h3>
-              <p className="text-xs text-rose-200/80 leading-relaxed">
-                Have a dream outfit in mind? Send us your reference photos, measurements, and fabric preferences. Our atelier tailors will bring it to life with precision fittings.
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-zamu-gold-800/50 flex items-center justify-between">
-              <span className="text-xs text-zamu-gold-300 font-bold">Launch Tailoring Studio</span>
-              <div className="w-8 h-8 rounded-full bg-gold-gradient text-zamu-green-950 flex items-center justify-center group-hover:translate-x-1 transition-transform">
-                <ArrowRight className="w-4 h-4" />
-              </div>
-            </div>
-          </Link>
-
-        </div>
-      </section>
-
-      {/* 3. FEATURED PRODUCTS SPOTLIGHT */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs uppercase tracking-[0.25em] text-zamu-gold-400 font-semibold block mb-1">
-              Ready-to-Wear
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
-              Signature Masterpieces
-            </h2>
-          </div>
           <Link
             href="/shop"
-            className="text-xs uppercase tracking-wider text-zamu-gold-400 hover:text-zamu-gold-200 font-bold flex items-center gap-1 group"
+            className="text-xs uppercase tracking-widest text-zamu-gold-400 hover:text-zamu-gold-200 font-semibold flex items-center gap-1"
           >
-            <span>View Full Catalog</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <span>View All</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
@@ -297,159 +107,66 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* 4. HOW BESPOKE CUSTOM TAILORING WORKS */}
+      {/* 3. SHOP BY LINE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-b from-zamu-green-900/90 to-zamu-green-950 p-8 sm:p-12 rounded-3xl border border-zamu-gold-500/30 shadow-2xl relative overflow-hidden">
-          
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs uppercase tracking-[0.25em] text-zamu-gold-400 font-semibold block mb-2">
-              The Atelier Experience
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-              How Custom Tailoring Works
-            </h2>
-            <p className="text-xs sm:text-sm text-rose-200/70 mt-2">
-              From your initial concept to the final handcrafted stitch, we deliver perfection.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-            
-            {/* Step 1 */}
-            <div className="bg-zamu-green-950/80 p-6 rounded-2xl border border-zamu-gold-800/30 relative space-y-3">
-              <span className="text-3xl font-serif font-bold text-zamu-gold-500/30 absolute top-4 right-4">01</span>
-              <div className="w-10 h-10 rounded-xl bg-zamu-green-900 flex items-center justify-center text-zamu-gold-400 border border-zamu-gold-500/30">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h4 className="font-serif text-base font-bold text-white">Select Style & Fabric</h4>
-              <p className="text-xs text-rose-200/70 leading-relaxed">
-                Choose your garment silhouette (Suit, Gown, Tuxedo, Agbada) and luxury fabric (Italian Velvet, Silk, Wool).
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-zamu-green-950/80 p-6 rounded-2xl border border-zamu-gold-800/30 relative space-y-3">
-              <span className="text-3xl font-serif font-bold text-zamu-gold-500/30 absolute top-4 right-4">02</span>
-              <div className="w-10 h-10 rounded-xl bg-zamu-green-900 flex items-center justify-center text-zamu-gold-400 border border-zamu-gold-500/30">
-                <Ruler className="w-5 h-5" />
-              </div>
-              <h4 className="font-serif text-base font-bold text-white">Submit Measurements</h4>
-              <p className="text-xs text-rose-200/70 leading-relaxed">
-                Follow our simple visual measurement guide or book a private fitting session at our Nairobi atelier.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-zamu-green-950/80 p-6 rounded-2xl border border-zamu-gold-800/30 relative space-y-3">
-              <span className="text-3xl font-serif font-bold text-zamu-gold-500/30 absolute top-4 right-4">03</span>
-              <div className="w-10 h-10 rounded-xl bg-zamu-green-900 flex items-center justify-center text-zamu-gold-400 border border-zamu-gold-500/30">
-                <Scissors className="w-5 h-5" />
-              </div>
-              <h4 className="font-serif text-base font-bold text-white">Master Tailoring</h4>
-              <p className="text-xs text-rose-200/70 leading-relaxed">
-                Our master cutters cut and stitch your garment, providing live milestone updates directly on the portal.
-              </p>
-            </div>
-
-            {/* Step 4 */}
-            <div className="bg-zamu-green-950/80 p-6 rounded-2xl border border-zamu-gold-800/30 relative space-y-3">
-              <span className="text-3xl font-serif font-bold text-zamu-gold-500/30 absolute top-4 right-4">04</span>
-              <div className="w-10 h-10 rounded-xl bg-zamu-green-900 flex items-center justify-center text-zamu-gold-400 border border-zamu-gold-500/30">
-                <Truck className="w-5 h-5" />
-              </div>
-              <h4 className="font-serif text-base font-bold text-white">Fitting & Delivery</h4>
-              <p className="text-xs text-rose-200/70 leading-relaxed">
-                Receive your garment steamed in luxury packaging via courier or your preferred Bus Sacco countrywide.
-              </p>
-            </div>
-
-          </div>
-
-          <div className="mt-10 text-center">
-            <Link
-              href="/custom-tailoring"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gold-gradient text-zamu-green-950 font-bold text-xs sm:text-sm uppercase tracking-wider rounded-xl shadow-gold hover:brightness-110 transition-all"
-            >
-              <Scissors className="w-4 h-4 text-zamu-green-950" />
-              <span>Start Your Bespoke Order</span>
-            </Link>
-          </div>
-
-        </div>
-      </section>
-
-      {/* 5. CLIENT REVIEWS & VERIFIED OWNER REPLIES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs uppercase tracking-[0.25em] text-zamu-gold-400 font-semibold block mb-1">
-              Social Proof
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
-              Client Stories & Recommendations
-            </h2>
-          </div>
-          <Link
-            href="/reviews"
-            className="text-xs uppercase tracking-wider text-zamu-gold-400 hover:text-zamu-gold-200 font-bold flex items-center gap-1 group"
-          >
-            <span>Read All Reviews</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.map((rev) => (
-            <div
-              key={rev.id}
-              className="bg-zamu-green-900/40 p-6 rounded-2xl border border-zamu-gold-800/30 flex flex-col justify-between space-y-4 hover:border-zamu-gold-500/40 transition-colors"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-1">
-                    {[...Array(5)].map((_, idx) => (
-                      <Star
-                        key={idx}
-                        className={`w-3.5 h-3.5 ${
-                          idx < rev.rating
-                            ? 'text-zamu-gold-400 fill-zamu-gold-400'
-                            : 'text-rose-900'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  {rev.verified_purchase && (
-                    <span className="text-[10px] text-rose-200 bg-rose-950/80 px-2 py-0.5 rounded border border-rose-700/30 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3 text-rose-300" />
-                      <span>Verified Client</span>
-                    </span>
-                  )}
-                </div>
-
-                <p className="text-xs text-rose-100/90 leading-relaxed italic">
-                  &quot;{rev.comment}&quot;
-                </p>
-
-                <div className="mt-4 pt-3 border-t border-zamu-gold-900/50 flex items-center justify-between text-xs">
-                  <span className="font-serif font-bold text-white">{rev.customer_name}</span>
-                  <span className="text-[11px] text-rose-300/60">{rev.customer_city}</span>
-                </div>
-              </div>
-
-              {/* Verified Owner Reply Badge */}
-              {rev.owner_reply && (
-                <div className="bg-zamu-green-950/90 p-3 rounded-xl border border-zamu-gold-500/40 text-[11px] space-y-1">
-                  <div className="flex items-center gap-1.5 text-zamu-gold-300 font-bold">
-                    <Crown className="w-3 h-3 text-zamu-gold-400" />
-                    <span>Zamu Wear Owner Reply</span>
-                  </div>
-                  <p className="text-rose-200/80 italic">
-                    {rev.owner_reply}
-                  </p>
-                </div>
-              )}
+          <Link
+            href="/shop?gender=women"
+            className="group relative h-80 rounded-2xl overflow-hidden border border-zamu-gold-800/30 hover:border-zamu-gold-500/50 transition-all"
+          >
+            <Image
+              src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1000&auto=format&fit=crop"
+              alt="Women's Collection"
+              fill
+              className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-zamu-green-950 via-zamu-green-950/30 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between">
+              <h3 className="font-serif text-2xl font-bold text-white group-hover:text-zamu-gold-300 transition-colors">
+                Women
+              </h3>
+              <span className="text-xs uppercase tracking-widest text-zamu-gold-400">Shop →</span>
             </div>
-          ))}
+          </Link>
+
+          <Link
+            href="/shop?gender=men"
+            className="group relative h-80 rounded-2xl overflow-hidden border border-zamu-gold-800/30 hover:border-zamu-gold-500/50 transition-all"
+          >
+            <Image
+              src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1000&auto=format&fit=crop"
+              alt="Men's Collection"
+              fill
+              className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-zamu-green-950 via-zamu-green-950/30 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between">
+              <h3 className="font-serif text-2xl font-bold text-white group-hover:text-zamu-gold-300 transition-colors">
+                Men
+              </h3>
+              <span className="text-xs uppercase tracking-widest text-zamu-gold-400">Shop →</span>
+            </div>
+          </Link>
+
+          <Link
+            href="/custom-tailoring"
+            className="group relative h-80 rounded-2xl overflow-hidden border border-zamu-gold-500/40 bg-zamu-green-900/50 hover:border-zamu-gold-400 transition-all p-6 flex flex-col justify-between"
+          >
+            <div className="w-10 h-10 rounded-full border border-zamu-gold-500/40 flex items-center justify-center text-zamu-gold-400">
+              <Scissors className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-serif text-2xl font-bold text-white group-hover:text-zamu-gold-300 transition-colors">
+                Custom Tailoring
+              </h3>
+              <p className="text-xs text-rose-200/80 mt-1.5">
+                Share your design, fabric choice, and measurements for a bespoke fit.
+              </p>
+              <span className="inline-block mt-4 text-xs uppercase tracking-widest text-zamu-gold-400">
+                Start Request →
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 

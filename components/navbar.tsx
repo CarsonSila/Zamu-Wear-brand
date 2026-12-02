@@ -6,16 +6,11 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { 
   ShoppingBag, 
-  Heart, 
   Search, 
   Menu, 
   X, 
   Scissors, 
-  ShieldCheck, 
-  UserCheck, 
-  Sparkles,
-  Truck,
-  MessageSquare
+  ShieldCheck
 } from 'lucide-react';
 import { useZamuStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
@@ -29,97 +24,27 @@ export function Navbar() {
   const { 
     getCartCount, 
     setIsCartOpen, 
-    wishlist, 
     currency, 
     setCurrency, 
-    activeRole, 
     setActiveRole 
   } = useZamuStore();
 
   const cartCount = getCartCount();
 
   const navLinks = [
-    { name: 'Collections', href: '/shop' },
+    { name: 'Shop', href: '/shop' },
     { name: 'Women', href: '/shop?gender=women' },
     { name: 'Men', href: '/shop?gender=men' },
-    { name: 'Bespoke Tailoring', href: '/custom-tailoring', highlight: true },
+    { name: 'Custom Tailoring', href: '/custom-tailoring' },
     { name: 'Reviews', href: '/reviews' },
-    { name: 'Track Order', href: '/order-tracking' },
   ];
 
   return (
     <>
-      {/* TOP ANNOUNCEMENT BAR */}
-      <div className="bg-zamu-green-950 text-zamu-gold-300 text-xs py-2 px-4 border-b border-zamu-gold-800/30">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
-          <div className="flex items-center gap-2 justify-center">
-            <Sparkles className="w-3.5 h-3.5 text-zamu-gold-400 animate-pulse" />
-            <span>
-              <strong className="text-zamu-gold-200">ZAMU WEAR HAUTE COUTURE</strong> — Bespoke Tailoring & Luxury Ready-to-Wear
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4 text-[11px] justify-center">
-            <div className="flex items-center gap-1.5 text-rose-200/80">
-              <Truck className="w-3.5 h-3.5 text-zamu-gold-400" />
-              <span>Doorstep Courier & Countrywide Bus Sacco Parcels</span>
-            </div>
-
-            <div className="h-3 w-px bg-zamu-gold-800/40 hidden md:block" />
-
-            {/* Currency Selector */}
-            <div className="flex items-center space-x-1 bg-black/40 rounded px-2 py-0.5 border border-zamu-gold-700/30">
-              <button
-                onClick={() => setCurrency('KES')}
-                className={cn(
-                  'px-1.5 py-0.5 rounded transition-all',
-                  currency === 'KES' ? 'bg-zamu-gold-500 text-zamu-green-950 font-bold' : 'text-zamu-gold-400 hover:text-white'
-                )}
-              >
-                KES (Ksh)
-              </button>
-              <button
-                onClick={() => setCurrency('USD')}
-                className={cn(
-                  'px-1.5 py-0.5 rounded transition-all',
-                  currency === 'USD' ? 'bg-zamu-gold-500 text-zamu-green-950 font-bold' : 'text-zamu-gold-400 hover:text-white'
-                )}
-              >
-                USD ($)
-              </button>
-            </div>
-
-            {/* Role Switcher (Storefront vs Owner Admin) */}
-            <Link
-              href={pathname.startsWith('/admin') ? '/' : '/admin'}
-              onClick={() => setActiveRole(pathname.startsWith('/admin') ? 'customer' : 'owner')}
-              className={cn(
-                'flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-all shadow-sm border',
-                pathname.startsWith('/admin')
-                  ? 'bg-amber-400/20 text-amber-300 border-amber-500/50 hover:bg-amber-400/30'
-                  : 'bg-zamu-gold-500/20 text-zamu-gold-300 border-zamu-gold-500/40 hover:bg-zamu-gold-500/30'
-              )}
-            >
-              {pathname.startsWith('/admin') ? (
-                <>
-                  <UserCheck className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Exit Admin View</span>
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="w-3.5 h-3.5 text-zamu-gold-400" />
-                  <span>Owner Portal</span>
-                </>
-              )}
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* MAIN NAVIGATION HEADER */}
-      <header className="sticky top-0 z-40 bg-zamu-green-900/95 backdrop-blur-md border-b border-zamu-gold-600/20 transition-all duration-300 shadow-luxury">
+      <header className="sticky top-0 z-40 bg-zamu-green-950/95 backdrop-blur-md border-b border-zamu-gold-600/20 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16 sm:h-18">
             
             {/* Mobile menu trigger */}
             <div className="flex items-center lg:hidden">
@@ -128,53 +53,50 @@ export function Navbar() {
                 className="text-zamu-gold-300 hover:text-white p-2 rounded-md focus:outline-none"
                 aria-label="Toggle Navigation Menu"
               >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
 
             {/* BRAND LOGO */}
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border border-zamu-gold-500/50 shadow-gold group-hover:scale-105 transition-transform duration-300 bg-zamu-green-950 flex items-center justify-center">
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-zamu-gold-500/40 bg-zamu-green-950 flex items-center justify-center">
                 <Image
                   src="/images/logo.jpg"
-                  alt="Zamu Wear Luxury Logo"
-                  width={56}
-                  height={56}
+                  alt="Zamu Wear Logo"
+                  width={40}
+                  height={40}
                   className="object-cover w-full h-full"
                   priority
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif text-xl sm:text-2xl tracking-[0.25em] font-bold text-transparent bg-clip-text bg-gold-gradient group-hover:opacity-90 transition-opacity">
+                <span className="font-serif text-lg sm:text-xl tracking-[0.22em] font-bold text-transparent bg-clip-text bg-gold-gradient">
                   ZAMU
                 </span>
-                <span className="text-[10px] tracking-[0.35em] text-zamu-gold-300/90 font-light -mt-1 uppercase">
-                  W E A R
+                <span className="text-[9px] tracking-[0.35em] text-zamu-gold-300/80 font-light -mt-1 uppercase">
+                  WEAR
                 </span>
               </div>
             </Link>
 
             {/* DESKTOP NAVIGATION LINKS */}
-            <nav className="hidden lg:flex items-center space-x-8">
+            <nav className="hidden lg:flex items-center space-x-7">
               {navLinks.map((link) => {
-                const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href) && link.href.length > 1);
+                const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href.split('?')[0]) && link.href.indexOf('?') === -1);
                 return (
                   <Link
                     key={link.name}
                     href={link.href}
                     className={cn(
-                      'text-sm tracking-widest uppercase transition-all duration-200 py-1 relative font-medium',
-                      link.highlight
-                        ? 'text-zamu-gold-400 hover:text-zamu-gold-200 flex items-center gap-1.5 font-semibold bg-zamu-gold-500/10 px-3 py-1.5 rounded-full border border-zamu-gold-500/30 shadow-gold'
-                        : isActive
-                        ? 'text-zamu-gold-400 font-semibold'
+                      'text-xs tracking-[0.18em] uppercase transition-colors py-1 relative font-medium',
+                      isActive
+                        ? 'text-zamu-gold-400'
                         : 'text-rose-100/80 hover:text-zamu-gold-300'
                     )}
                   >
-                    {link.highlight && <Scissors className="w-3.5 h-3.5 text-zamu-gold-400" />}
                     <span>{link.name}</span>
-                    {isActive && !link.highlight && (
-                      <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gold-gradient rounded-full" />
+                    {isActive && (
+                      <span className="absolute bottom-0 left-0 w-full h-px bg-zamu-gold-400" />
                     )}
                   </Link>
                 );
@@ -182,41 +104,50 @@ export function Navbar() {
             </nav>
 
             {/* ACTION ICONS & CART DRAWER TRIGGER */}
-            <div className="flex items-center space-x-4 sm:space-x-5">
+            <div className="flex items-center space-x-2 sm:space-x-3">
+              {/* Currency Toggle */}
+              <button
+                onClick={() => setCurrency(currency === 'KES' ? 'USD' : 'KES')}
+                className="hidden sm:inline-flex text-[11px] tracking-wider font-medium text-rose-200/80 hover:text-zamu-gold-300 px-2 py-1 rounded transition-colors"
+                title="Switch Currency"
+              >
+                {currency}
+              </button>
+
               {/* Search Toggle */}
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
                 className="text-rose-200 hover:text-zamu-gold-400 transition-colors p-2 rounded-full hover:bg-white/5"
                 aria-label="Search Catalog"
               >
-                <Search className="w-5 h-5" />
+                <Search className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
 
-              {/* Wishlist Link */}
+              {/* Subtle Owner Portal Link */}
               <Link
-                href="/shop?wishlist=true"
-                className="relative text-rose-200 hover:text-zamu-gold-400 transition-colors p-2 rounded-full hover:bg-white/5 hidden sm:block"
-                aria-label="Wishlist"
-              >
-                <Heart className="w-5 h-5" />
-                {wishlist.length > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-rose-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-sm">
-                    {wishlist.length}
-                  </span>
+                href={pathname.startsWith('/admin') ? '/' : '/admin'}
+                onClick={() => setActiveRole(pathname.startsWith('/admin') ? 'customer' : 'owner')}
+                className={cn(
+                  'hidden md:inline-flex items-center gap-1 text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full border transition-colors',
+                  pathname.startsWith('/admin')
+                    ? 'border-amber-400/50 text-amber-300'
+                    : 'border-zamu-gold-700/40 text-rose-200/70 hover:text-zamu-gold-300 hover:border-zamu-gold-500/40'
                 )}
+                title={pathname.startsWith('/admin') ? 'Exit Owner View' : 'Owner Portal'}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>{pathname.startsWith('/admin') ? 'Storefront' : 'Owner'}</span>
               </Link>
 
               {/* Cart Drawer Trigger */}
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="relative flex items-center gap-2 bg-gradient-to-r from-zamu-gold-600 to-zamu-gold-400 text-zamu-green-950 px-3.5 py-2 rounded-full font-semibold text-xs sm:text-sm hover:brightness-110 active:scale-95 transition-all shadow-gold"
+                className="relative flex items-center gap-1.5 text-zamu-gold-300 hover:text-white px-2.5 py-1.5 rounded-full border border-zamu-gold-500/40 hover:border-zamu-gold-400 text-xs font-medium transition-all"
                 aria-label="Open Shopping Bag"
               >
-                <ShoppingBag className="w-4 h-4 text-zamu-green-950" />
+                <ShoppingBag className="w-4 h-4" />
                 <span className="hidden sm:inline">Bag</span>
-                <span className="bg-zamu-green-950 text-zamu-gold-400 text-[11px] font-bold px-1.5 py-0.2 rounded-full min-w-[20px] text-center border border-zamu-gold-400/40">
-                  {cartCount}
-                </span>
+                <span className="text-[11px] font-bold text-zamu-gold-400">({cartCount})</span>
               </button>
             </div>
           </div>

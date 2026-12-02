@@ -121,26 +121,23 @@ function ShopContent() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       
-      {/* PAGE TITLE & BESPOKE STUDIO BANNER */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zamu-gold-800/30">
+      {/* PAGE TITLE */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-zamu-gold-800/30">
         <div>
-          <span className="text-xs uppercase tracking-[0.25em] text-zamu-gold-400 font-semibold">
-            Haute Couture Catalog
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">
-            Zamu Wear Collections
+          <h1 className="font-serif text-3xl font-bold text-white">
+            Shop Collections
           </h1>
-          <p className="text-xs sm:text-sm text-rose-200/70 mt-1">
-            Showing <strong className="text-white">{filteredProducts.length}</strong> handcrafted luxury garments
+          <p className="text-xs text-rose-200/70 mt-1">
+            {filteredProducts.length} garments
           </p>
         </div>
 
         <Link
           href="/custom-tailoring"
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-zamu-green-900 border border-zamu-gold-500/50 text-zamu-gold-300 rounded-xl hover:bg-zamu-green-800 text-xs font-semibold shadow-gold transition-all"
+          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-zamu-gold-300 hover:text-zamu-gold-200 font-semibold"
         >
-          <Scissors className="w-4 h-4 text-zamu-gold-400" />
-          <span>Need a Custom Design? Request Tailoring</span>
+          <Scissors className="w-3.5 h-3.5" />
+          <span>Request Custom Tailoring →</span>
         </Link>
       </div>
 
@@ -268,28 +265,6 @@ function ShopContent() {
           ))}
         </div>
       )}
-
-      {/* BOTTOM BESPOKE ENGAGEMENT CARD */}
-      <div className="mt-16 bg-gradient-to-r from-zamu-green-950 via-zamu-green-900 to-zamu-green-950 p-8 rounded-3xl border border-zamu-gold-500/40 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
-        <div className="space-y-2 text-center md:text-left">
-          <span className="text-xs uppercase tracking-[0.25em] text-zamu-gold-400 font-bold">
-            Private Atelier Service
-          </span>
-          <h3 className="font-serif text-2xl font-bold text-white">
-            Looking for a Specific Color or Custom Silhouette?
-          </h3>
-          <p className="text-xs text-rose-200/80 max-w-xl">
-            Our atelier tailors accept custom requests for weddings, galas, red carpet events, and corporate wardrobes. We offer home fittings in Nairobi or virtual measurement assistance.
-          </p>
-        </div>
-
-        <Link
-          href="/custom-tailoring"
-          className="px-8 py-3.5 bg-gold-gradient text-zamu-green-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-gold hover:brightness-110 shrink-0"
-        >
-          Book Custom Fitting
-        </Link>
-      </div>
 
     </div>
   );
