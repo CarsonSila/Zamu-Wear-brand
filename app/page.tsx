@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Scissors, Play, Pause, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, Scissors, Play, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ProductCard } from '@/components/product-card';
 import { Product } from '@/lib/types';
 import { dataService } from '@/lib/supabaseClient';
@@ -74,10 +74,8 @@ const LOOKBOOK_MEDIA: MediaItem[] = [
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [heroPlaying, setHeroPlaying] = useState(true);
   const [activeTab, setActiveTab] = useState<'all' | 'videos' | 'photos'>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     async function loadData() {
@@ -97,17 +95,6 @@ export default function HomePage() {
     return () => window.removeEventListener('zamu_storage_updated', handleUpdate);
   }, []);
 
-  const toggleHeroVideo = () => {
-    if (!heroVideoRef.current) return;
-    if (heroVideoRef.current.paused) {
-      heroVideoRef.current.play();
-      setHeroPlaying(true);
-    } else {
-      heroVideoRef.current.pause();
-      setHeroPlaying(false);
-    }
-  };
-
   const featuredProducts = products.filter((p) => p.is_featured || p.is_bestseller).slice(0, 4);
 
   const visibleMedia = LOOKBOOK_MEDIA.filter((item) => {
@@ -121,11 +108,10 @@ export default function HomePage() {
   return (
     <div className="space-y-16 pb-20">
       
-      {/* 1. INTERACTIVE VIDEO HERO */}
+      {/* 1. CONTINUOUS VIDEO HERO */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden border-b border-zamu-gold-600/20">
         <div className="absolute inset-0 z-0 bg-[#1A0505]">
           <video
-            ref={heroVideoRef}
             src="/videos/hero-atelier.mp4"
             poster="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1920&auto=format&fit=crop"
             autoPlay
@@ -164,16 +150,6 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-
-        {/* Hero Video Play/Pause Control */}
-        <button
-          onClick={toggleHeroVideo}
-          className="absolute bottom-5 right-5 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-zamu-gold-500/40 text-zamu-gold-200 hover:text-white text-[11px] uppercase tracking-wider transition-colors"
-          aria-label={heroPlaying ? 'Pause showcase video' : 'Play showcase video'}
-        >
-          {heroPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          <span>{heroPlaying ? 'Pause Reel' : 'Play Reel'}</span>
-        </button>
       </section>
 
       {/* 2. FEATURED COLLECTION */}
